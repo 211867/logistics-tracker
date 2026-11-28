@@ -80,7 +80,11 @@ COMMODITY_SERIES = {
     "global_rice_usd_mt": ("PRICENPQUSDM", "Global Rice Benchmark ($/MT)"),
     "global_sugar_cents_lb": ("PSUGAISAUSDM", "Global Sugar Benchmark (cents/lb)"),
     "us_refinery_utilization_pct": ("WPULEUS3", "U.S. / Gulf Coast Refinery Utilization (%)"),
-    "us_commercial_crude_stocks_kbbl": ("WCESTUS1", "Commercial Crude Oil Inventories (Thousand Bbl)")
+    "us_commercial_crude_stocks_kbbl": ("WCESTUS1", "Commercial Crude Oil Inventories (Thousand Bbl)"),
+    "deep_sea_freight_ppi": ("PCU483111483111", "U.S. Deep-Sea Freight Transportation PPI"),
+    "us_grains_ppi": ("WPU012", "U.S. Grains Producer Price Index"),
+    "mont_belvieu_propane_usd_gal": ("DPROPANEMBTX", "Mont Belvieu TX/LA Propane ($/gal)"),
+    "industrial_metals_ppi": ("WPU101", "U.S. Iron, Steel & Industrial Metals PPI")
 }
 
 def classify_vessel(ship_type_code):
@@ -185,6 +189,65 @@ def get_nws_marine_river_alerts():
     except Exception as e:
         print(f"NWS alerts error: {e}")
     return alerts[:8]
+
+def get_noaa_sw_pass_tide():
+    """Fetch real-time water level (ft MLLW) at Southwest Pass (Pilots Station East, 8760922) — Gulf entrance to Mississippi River."""
+    url = f"https:{DBL}api.tidesandcurrents.noaa.gov{SLASH}api{SLASH}prod{SLASH}datagetter"
+    params = {
+        "station": "8760922",
+        "product": "water_level",
+        "datum": "MLLW",
+        "time_zone": "gmt",
+        "units": "english",
+        "format": "json",
+        "date": "latest"
+    }
+    try:
+        r = requests.get(url, params=params, timeout=10).json()
+        data = r.get("data", [])
+        if data:
+            latest = data[-1]
+            return {
+                "station_id": "8760922",
+                "name": "Pilots Station East, SW Pass (Gulf Entrance)",
+                "water_level_ft_mllw": round(float(latest["v"]), 2),
+                "observed_at_gmt": latest.get("t")
+            }
+    except Exception as e:
+        print(f"NOAA SW Pass tide error: {e}")
+    return {"station_id": "8760922", "water_level_ft_mllw": None}
+
+def get_usgs_river_discharge():
+    """Fetch real-time Mississippi River discharge (cfs) at Baton Rouge (07374000) & Belle Chasse (07374525) — measures tow current speed."""
+    url = f"https:{DBL}waterservices.usgs.gov{SLASH}nwis{SLASH}iv{SLASH}"
+    params = {
+        "format": "json",
+        "sites": "07374000,07374525",
+        "parameterCd": "00060",
+        "siteStatus": "all"
+    }
+    discharge = {}
+    try:
+        r = requests.get(url, params=params, timeout=12).json()
+        for ts in r.get("value", {}).get("timeSeries", []):
+            site_code = ts.get("sourceInfo", {}).get("siteCode", [{}])[0].get("value")
+            site_name = ts.get("sourceInfo", {}).get("siteName", site_code)
+            vals = ts.get("values", [{}])[0].get("value", [])
+            if site_code and vals:
+                latest_val = vals[-1].get("value")
+                cfs = int(float(latest_val)) if latest_val not in (None, "-999999") else None
+                # Flows > 1,000,000 cfs trigger high-current barge tow size reductions
+                tow_impact = "High-Current Tow Restriction (>1M cfs)" if (cfs and cfs >= 1000000) else "Normal Barge Tow Flow"
+                discharge[site_code] = {
+                    "site_id": site_code,
+                    "name": site_name,
+                    "discharge_cfs": cfs,
+                    "tow_impact": tow_impact,
+                    "observed_at": vals[-1].get("dateTime")
+                }
+    except Exception as e:
+        print(f"USGS river discharge error: {e}")
+    return discharge
 
 def get_faa_delays():
     delays = {}
@@ -359,7 +422,8 @@ async def main():
     "BTRL1": get_noaa_river_gauge("BTRL1")
     }
     marine_alerts = get_nws_marine_river_alerts()
-
+    sw_pass_tide = get_noaa_sw_pass_tide()
+    usgs_discharge = get_usgs_river_discharge()
 
     # 3. Fetch FAA Status & 185s Maritime AIS Sweep across Baton Rouge -> South LA -> NOLA + Miami
     faa_status = get_faa_delays()
@@ -449,6 +513,8 @@ async def main():
         "raw_payload": {
             "arcturus_congestion_index": congestion_index,
             "river_gauges": river_gauges,
+            "sw_pass_tide": sw_pass_tide,
+            "usgs_river_discharge": usgs_discharge,
             "marine_river_alerts": marine_alerts,
             "commodities": commodities,
             "corridor_vessel_totals": {
@@ -464,7 +530,7 @@ async def main():
         sb.table("hub_snapshots").insert(rows).execute()
         print("Inserted upgraded corridor, river gauge & commodity rows into Supabase.")
 
-        live_output = {
+    live_output = {
         "updated_at": now_iso,
         "macro": {
             "diesel_price_usd": diesel,
@@ -472,15 +538,15 @@ async def main():
             "arcturus_congestion_index": congestion_index
         },
         "river_gauges": river_gauges,
+        "sw_pass_tide": sw_pass_tide,
+        "usgs_river_discharge": usgs_discharge,
         "marine_river_alerts": marine_alerts,
         "commodities": commodities,
         "hubs": rows
     }
-
     with open("live.json", "w") as f:
         json.dump(live_output, f, indent=2)
     print("Updated live.json successfully.")
 
 if __name__ == "__main__":
     asyncio.run(main())
-
