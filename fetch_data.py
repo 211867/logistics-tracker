@@ -200,7 +200,7 @@ def main():
             "raw_payload": {"river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
         })
 
-        for code, cfg in PORTS.items():
+    for code, cfg in PORTS.items():
         weather = get_noaa_weather(cfg["lat"], cfg["lon"])
         if code == "PORT_MIA":
             mia_tide = get_noaa_sw_pass_tide()  # Or keep focused strictly on LA ports
