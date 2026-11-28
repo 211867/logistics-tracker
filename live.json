@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-28T15:35:23.022283+00:00",
+  "updated_at": "2026-11-28T15:39:05.449599+00:00",
   "macro": {
     "diesel_price_usd": 5.695,
     "freight_tsi": 134.4,
-    "arcturus_congestion_index": 45.7
+    "arcturus_congestion_index": 40.3
   },
   "river_gauges": {
     "NORL1": {
@@ -129,7 +129,7 @@
   },
   "hubs": [
     {
-      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
+      "recorded_at": "2026-11-28T15:39:05.449599+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
@@ -148,7 +148,7 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
+      "recorded_at": "2026-11-28T15:39:05.449599+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
@@ -167,7 +167,7 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
+      "recorded_at": "2026-11-28T15:39:05.449599+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
@@ -186,7 +186,7 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
+      "recorded_at": "2026-11-28T15:39:05.449599+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
@@ -205,15 +205,15 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
+      "recorded_at": "2026-11-28T15:39:05.449599+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
       "region": "Gulf Coast",
       "status": "Normal Operations",
-      "primary_metric": 8,
+      "primary_metric": 4,
       "secondary_metric": 0,
-      "weather_summary": "54\u00b0F, Partly Sunny, Wind 0 mph",
+      "weather_summary": "50\u00b0F, Partly Sunny, Wind 0 mph",
       "diesel_price_usd": 5.695,
       "freight_index": 134.4,
       "raw_payload": {
@@ -223,88 +223,48 @@
           {
             "callsign": "AAL3142",
             "type": "A320",
-            "alt_ft": 3150,
-            "speed_kt": 206.2,
-            "vert_rate_fpm": -1280,
+            "alt_ft": 150,
+            "speed_kt": 133.2,
+            "vert_rate_fpm": -640,
             "phase": "Approach",
-            "lat": 30.0449,
-            "lon": -90.4823
+            "lat": 30.0012,
+            "lon": -90.3005
           },
           {
-            "callsign": "SWA2640",
-            "type": "B737",
-            "alt_ft": 1875,
-            "speed_kt": 207.7,
-            "vert_rate_fpm": 2304,
-            "phase": "Departure",
-            "lat": 29.9403,
-            "lon": -90.2655
-          },
-          {
-            "callsign": "DAL2411",
-            "type": "B738",
+            "callsign": "N39DJ",
+            "type": "C25B",
             "alt_ft": 0,
-            "speed_kt": 99.0,
-            "vert_rate_fpm": -128,
+            "speed_kt": 8.2,
+            "vert_rate_fpm": 0,
             "phase": "Ground/Taxi",
-            "lat": 29.9945,
-            "lon": -90.2483
+            "lat": 29.9977,
+            "lon": -90.2643
           },
           {
             "callsign": "WUP662",
             "type": "E55P",
-            "alt_ft": 1725,
-            "speed_kt": 144.3,
-            "vert_rate_fpm": 128,
-            "phase": "Terminal Level",
-            "lat": 30.0936,
-            "lon": -90.2259
-          },
-          {
-            "callsign": "SWA2154",
-            "type": "B737",
-            "alt_ft": 4700,
-            "speed_kt": 277.8,
-            "vert_rate_fpm": 2752,
-            "phase": "Departure",
-            "lat": 29.915,
-            "lon": -90.2036
+            "alt_ft": 0,
+            "speed_kt": 45.5,
+            "vert_rate_fpm": -256,
+            "phase": "Ground/Taxi",
+            "lat": 29.9926,
+            "lon": -90.2488
           },
           {
             "callsign": "SWA3386",
             "type": "B738",
-            "alt_ft": 3525,
-            "speed_kt": 171.2,
-            "vert_rate_fpm": -1664,
+            "alt_ft": 325,
+            "speed_kt": 144.6,
+            "vert_rate_fpm": -768,
             "phase": "Approach",
-            "lat": 30.1639,
-            "lon": -90.1469
-          },
-          {
-            "callsign": "N214MN",
-            "type": "RV7",
-            "alt_ft": 1875,
-            "speed_kt": 141.9,
-            "vert_rate_fpm": 512,
-            "phase": "Departure",
-            "lat": 30.0926,
-            "lon": -90.0135
-          },
-          {
-            "callsign": "N1327N",
-            "type": "C172",
-            "alt_ft": 700,
-            "speed_kt": 77.6,
-            "vert_rate_fpm": -256,
-            "phase": "Approach",
-            "lat": 30.0325,
-            "lon": -90.0071
+            "lat": 30.0291,
+            "lon": -90.2373
           }
         ]
       }
     },
     {
-      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
+      "recorded_at": "2026-11-28T15:39:05.449599+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -320,122 +280,122 @@
         "icao": "KSDF",
         "tracked_flights": [
           {
-            "callsign": "RPA4469",
-            "type": "E75L",
-            "alt_ft": 2500,
-            "speed_kt": 172.8,
-            "vert_rate_fpm": 128,
-            "phase": "Terminal Level",
-            "lat": 38.2899,
-            "lon": -85.7825
-          },
-          {
-            "callsign": "N739UM",
-            "type": "C172",
-            "alt_ft": 2500,
-            "speed_kt": 126.7,
-            "vert_rate_fpm": -64,
-            "phase": "Terminal Level",
-            "lat": 38.233,
-            "lon": -85.7562
-          },
-          {
-            "callsign": "UPS2331",
+            "callsign": "UPS5787",
             "type": "B763",
-            "alt_ft": 1150,
-            "speed_kt": 120.6,
-            "vert_rate_fpm": -704,
+            "alt_ft": 5600,
+            "speed_kt": 281.2,
+            "vert_rate_fpm": -1280,
             "phase": "Approach",
-            "lat": 38.2151,
-            "lon": -85.7409
-          },
-          {
-            "callsign": "CXK476",
-            "type": "C172",
-            "alt_ft": 1150,
-            "speed_kt": 64.3,
-            "vert_rate_fpm": -448,
-            "phase": "Approach",
-            "lat": 38.3936,
-            "lon": -85.7291
-          },
-          {
-            "callsign": "N20312",
-            "type": "C172",
-            "alt_ft": 700,
-            "speed_kt": 60.2,
-            "vert_rate_fpm": -128,
-            "phase": "Terminal Level",
-            "lat": 38.233,
-            "lon": -85.6533
+            "lat": 38.2357,
+            "lon": -86.0157
           },
           {
             "callsign": "RPA5643",
             "type": "E170",
-            "alt_ft": 4000,
-            "speed_kt": 253.5,
-            "vert_rate_fpm": -64,
-            "phase": "Terminal Level",
-            "lat": 38.3326,
-            "lon": -85.6461
-          },
-          {
-            "callsign": "N100PM",
-            "type": "C172",
-            "alt_ft": 2100,
-            "speed_kt": 107.9,
-            "vert_rate_fpm": 768,
-            "phase": "Departure",
-            "lat": 38.355,
-            "lon": -85.6402
-          },
-          {
-            "callsign": "N58MD",
-            "type": "BE58",
-            "alt_ft": 2300,
-            "speed_kt": 125.9,
-            "vert_rate_fpm": -512,
+            "alt_ft": 2150,
+            "speed_kt": 148.2,
+            "vert_rate_fpm": -832,
             "phase": "Approach",
-            "lat": 38.2914,
-            "lon": -85.5268
+            "lat": 38.2639,
+            "lon": -85.7578
+          },
+          {
+            "callsign": "RPA4469",
+            "type": "E75L",
+            "alt_ft": 500,
+            "speed_kt": 46.6,
+            "vert_rate_fpm": 64,
+            "phase": "Terminal Level",
+            "lat": 38.1715,
+            "lon": -85.7436
           },
           {
             "callsign": "UPS5193",
             "type": "B763",
-            "alt_ft": 6000,
-            "speed_kt": 241.3,
-            "vert_rate_fpm": -192,
-            "phase": "Terminal Level",
-            "lat": 38.2165,
-            "lon": -85.5132
+            "alt_ft": 3350,
+            "speed_kt": 184.6,
+            "vert_rate_fpm": -1088,
+            "phase": "Approach",
+            "lat": 38.3478,
+            "lon": -85.7338
           },
           {
-            "callsign": "N36CW",
-            "type": "N/A",
-            "alt_ft": 2775,
-            "speed_kt": 129.1,
-            "vert_rate_fpm": 576,
+            "callsign": "CXK476",
+            "type": "C172",
+            "alt_ft": 1275,
+            "speed_kt": 99.1,
+            "vert_rate_fpm": -192,
+            "phase": "Terminal Level",
+            "lat": 38.3799,
+            "lon": -85.7185
+          },
+          {
+            "callsign": "N219SP",
+            "type": "C172",
+            "alt_ft": 1900,
+            "speed_kt": 118.1,
+            "vert_rate_fpm": 704,
             "phase": "Departure",
-            "lat": 38.1736,
-            "lon": -85.4406
+            "lat": 38.2661,
+            "lon": -85.6587
+          },
+          {
+            "callsign": "N58MD",
+            "type": "BE58",
+            "alt_ft": 800,
+            "speed_kt": 99.5,
+            "vert_rate_fpm": -640,
+            "phase": "Approach",
+            "lat": 38.2357,
+            "lon": -85.6474
+          },
+          {
+            "callsign": "N739UM",
+            "type": "C172",
+            "alt_ft": 2350,
+            "speed_kt": 137.0,
+            "vert_rate_fpm": 0,
+            "phase": "Terminal Level",
+            "lat": 38.331,
+            "lon": -85.6422
+          },
+          {
+            "callsign": "N20312",
+            "type": "C172",
+            "alt_ft": 1600,
+            "speed_kt": 98.2,
+            "vert_rate_fpm": -128,
+            "phase": "Terminal Level",
+            "lat": 38.2247,
+            "lon": -85.6271
+          },
+          {
+            "callsign": "ABX2085",
+            "type": "B763",
+            "alt_ft": 6275,
+            "speed_kt": 239.9,
+            "vert_rate_fpm": -256,
+            "phase": "Approach",
+            "lat": 38.1661,
+            "lon": -85.4542
           }
         ]
       }
     },
     {
-      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
+      "recorded_at": "2026-11-28T15:39:05.449599+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Commodity Intelligence",
       "hub_type": "corridor_index",
       "region": "Lower Mississippi",
       "status": "Low-Water Draft Restriction Risk",
-      "primary_metric": 46,
+      "primary_metric": 40,
       "secondary_metric": 27,
       "weather_summary": "Carrollton Stage: 2.73 ft | Baton Rouge Stage: 6.46 ft",
       "diesel_price_usd": 5.695,
       "freight_index": 134.4,
       "raw_payload": {
-        "arcturus_congestion_index": 45.7,
+        "arcturus_congestion_index": 40.3,
         "river_gauges": {
           "NORL1": {
             "gauge_id": "NORL1",
