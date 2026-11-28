@@ -200,13 +200,23 @@ def main():
             "raw_payload": {"river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
         })
 
-    for code, cfg in AIRPORTS.items():
-        status = faa_status.get(code, "Normal Operations")
+        for code, cfg in PORTS.items():
+        weather = get_noaa_weather(cfg["lat"], cfg["lon"])
+        if code == "PORT_MIA":
+            mia_tide = get_noaa_sw_pass_tide()  # Or keep focused strictly on LA ports
+            stage_val = sw_pass_tide.get("water_level_ft_mllw")
+            draft_stat = "Coastal Tide Nominal"
+            gauge_payload = sw_pass_tide
+        else:
+            gauge_key = "BTRL1" if code == "PORT_BTR" else "NORL1"
+            stage_val = river_gauges[gauge_key].get("stage_ft")
+            draft_stat = river_gauges[gauge_key].get("draft_status", "Channel Nominal")
+            gauge_payload = river_gauges[gauge_key]
         rows.append({
-            "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "airport", "region": cfg["region"],
-            "status": status, "primary_metric": 0 if "Normal" in status else 1, "secondary_metric": 1 if "Delay" in status else 0,
-            "weather_summary": get_noaa_weather(cfg["lat"], cfg["lon"]), "diesel_price_usd": diesel, "freight_index": freight_idx,
-            "raw_payload": {"faa_status": status, "icao": cfg["icao"]}
+            "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "seaport", "region": cfg["region"],
+            "status": draft_stat, "primary_metric": int(round((stage_val or 0) * 10)), "secondary_metric": len(marine_alerts),
+            "weather_summary": weather, "diesel_price_usd": diesel, "freight_index": freight_idx,
+            "raw_payload": {"river_gauge": gauge_payload, "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
         })
 
     rows.append({
