@@ -1,30 +1,52 @@
 {
-  "updated_at": "2026-11-28T14:42:36.852209+00:00",
+  "updated_at": "2026-11-28T15:35:23.022283+00:00",
   "macro": {
     "diesel_price_usd": 5.695,
     "freight_tsi": 134.4,
-    "arcturus_congestion_index": 36.3
+    "arcturus_congestion_index": 45.7
   },
   "river_gauges": {
     "NORL1": {
       "gauge_id": "NORL1",
       "name": "Mississippi River at New Orleans",
-      "stage_ft": 2.9,
+      "stage_ft": 2.73,
       "flow_kcfs": -999.0,
       "flood_category": "no_flooding",
       "draft_status": "Low-Water Draft Restriction Risk",
-      "max_safe_draft_ft": 46.4,
-      "observed_at": "2026-11-28T13:00:00Z"
+      "max_safe_draft_ft": 46.2,
+      "observed_at": "2026-11-28T14:00:00Z"
     },
     "BTRL1": {
       "gauge_id": "BTRL1",
       "name": "Mississippi River at Baton Rouge",
-      "stage_ft": 6.45,
+      "stage_ft": 6.46,
       "flow_kcfs": 149.0,
       "flood_category": "no_flooding",
       "draft_status": "Optimal Deep-Draft Channel",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2026-11-28T13:00:00Z"
+      "observed_at": "2026-11-28T14:00:00Z"
+    }
+  },
+  "sw_pass_tide": {
+    "station_id": "8760922",
+    "name": "Pilots Station East, SW Pass (Gulf Entrance)",
+    "water_level_ft_mllw": 0.57,
+    "observed_at_gmt": "2026-11-28 15:24"
+  },
+  "usgs_river_discharge": {
+    "07374000": {
+      "site_id": "07374000",
+      "name": "Mississippi River at Baton Rouge, LA",
+      "discharge_cfs": 207000,
+      "tow_impact": "Normal Barge Tow Flow",
+      "observed_at": "2026-11-28T09:15:00.000-06:00"
+    },
+    "07374525": {
+      "site_id": "07374525",
+      "name": "Mississippi River at Belle Chasse, LA",
+      "discharge_cfs": 215000,
+      "tow_impact": "Normal Barge Tow Flow",
+      "observed_at": "2026-11-28T08:30:00.000-06:00"
     }
   },
   "marine_river_alerts": [],
@@ -83,11 +105,31 @@
       "series_id": "WCESTUS1",
       "label": "Commercial Crude Oil Inventories (Thousand Bbl)",
       "value": null
+    },
+    "deep_sea_freight_ppi": {
+      "series_id": "PCU483111483111",
+      "label": "U.S. Deep-Sea Freight Transportation PPI",
+      "value": 572.968
+    },
+    "us_grains_ppi": {
+      "series_id": "WPU012",
+      "label": "U.S. Grains Producer Price Index",
+      "value": 184.811
+    },
+    "mont_belvieu_propane_usd_gal": {
+      "series_id": "DPROPANEMBTX",
+      "label": "Mont Belvieu TX/LA Propane ($/gal)",
+      "value": 0.974
+    },
+    "industrial_metals_ppi": {
+      "series_id": "WPU101",
+      "label": "U.S. Iron, Steel & Industrial Metals PPI",
+      "value": 392.522
     }
   },
   "hubs": [
     {
-      "recorded_at": "2026-11-28T14:42:36.852209+00:00",
+      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
@@ -95,7 +137,7 @@
       "status": "Active / Low Density",
       "primary_metric": 0,
       "secondary_metric": 0,
-      "weather_summary": "49\u00b0F, Mostly Cloudy, Wind 0 mph",
+      "weather_summary": "52\u00b0F, Partly Sunny, Wind 0 mph",
       "diesel_price_usd": 5.695,
       "freight_index": 134.4,
       "raw_payload": {
@@ -106,7 +148,7 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T14:42:36.852209+00:00",
+      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
@@ -114,7 +156,7 @@
       "status": "Active / Low Density",
       "primary_metric": 0,
       "secondary_metric": 0,
-      "weather_summary": "48\u00b0F, Sunny, Wind 5 mph",
+      "weather_summary": "52\u00b0F, Sunny, Wind 5 mph",
       "diesel_price_usd": 5.695,
       "freight_index": 134.4,
       "raw_payload": {
@@ -125,7 +167,7 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T14:42:36.852209+00:00",
+      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
@@ -133,7 +175,7 @@
       "status": "Active / Low Density",
       "primary_metric": 0,
       "secondary_metric": 0,
-      "weather_summary": "48\u00b0F, Mostly Sunny, Wind 0 mph",
+      "weather_summary": "52\u00b0F, Mostly Sunny, Wind 0 mph",
       "diesel_price_usd": 5.695,
       "freight_index": 134.4,
       "raw_payload": {
@@ -144,7 +186,7 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T14:42:36.852209+00:00",
+      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
@@ -163,13 +205,13 @@
       }
     },
     {
-      "recorded_at": "2026-11-28T14:42:36.852209+00:00",
+      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
       "region": "Gulf Coast",
       "status": "Normal Operations",
-      "primary_metric": 1,
+      "primary_metric": 8,
       "secondary_metric": 0,
       "weather_summary": "50\u00b0F, Partly Sunny, Wind 0 mph",
       "diesel_price_usd": 5.695,
@@ -179,20 +221,90 @@
         "icao": "KMSY",
         "tracked_flights": [
           {
+            "callsign": "AAL3142",
+            "type": "A320",
+            "alt_ft": 3150,
+            "speed_kt": 206.2,
+            "vert_rate_fpm": -1280,
+            "phase": "Approach",
+            "lat": 30.0449,
+            "lon": -90.4823
+          },
+          {
             "callsign": "SWA2640",
             "type": "B737",
+            "alt_ft": 1875,
+            "speed_kt": 207.7,
+            "vert_rate_fpm": 2304,
+            "phase": "Departure",
+            "lat": 29.9403,
+            "lon": -90.2655
+          },
+          {
+            "callsign": "DAL2411",
+            "type": "B738",
             "alt_ft": 0,
-            "speed_kt": 13.8,
-            "vert_rate_fpm": 0,
+            "speed_kt": 99.0,
+            "vert_rate_fpm": -128,
             "phase": "Ground/Taxi",
-            "lat": 29.9941,
-            "lon": -90.2616
+            "lat": 29.9945,
+            "lon": -90.2483
+          },
+          {
+            "callsign": "WUP662",
+            "type": "E55P",
+            "alt_ft": 1725,
+            "speed_kt": 144.3,
+            "vert_rate_fpm": 128,
+            "phase": "Terminal Level",
+            "lat": 30.0936,
+            "lon": -90.2259
+          },
+          {
+            "callsign": "SWA2154",
+            "type": "B737",
+            "alt_ft": 4700,
+            "speed_kt": 277.8,
+            "vert_rate_fpm": 2752,
+            "phase": "Departure",
+            "lat": 29.915,
+            "lon": -90.2036
+          },
+          {
+            "callsign": "SWA3386",
+            "type": "B738",
+            "alt_ft": 3525,
+            "speed_kt": 171.2,
+            "vert_rate_fpm": -1664,
+            "phase": "Approach",
+            "lat": 30.1639,
+            "lon": -90.1469
+          },
+          {
+            "callsign": "N214MN",
+            "type": "RV7",
+            "alt_ft": 1875,
+            "speed_kt": 141.9,
+            "vert_rate_fpm": 512,
+            "phase": "Departure",
+            "lat": 30.0926,
+            "lon": -90.0135
+          },
+          {
+            "callsign": "N1327N",
+            "type": "C172",
+            "alt_ft": 700,
+            "speed_kt": 77.6,
+            "vert_rate_fpm": -256,
+            "phase": "Approach",
+            "lat": 30.0325,
+            "lon": -90.0071
           }
         ]
       }
     },
     {
-      "recorded_at": "2026-11-28T14:42:36.852209+00:00",
+      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -200,7 +312,7 @@
       "status": "Normal Operations",
       "primary_metric": 10,
       "secondary_metric": 0,
-      "weather_summary": "39\u00b0F, Partly Sunny, Wind 9 mph",
+      "weather_summary": "42\u00b0F, Partly Sunny, Wind 9 mph",
       "diesel_price_usd": 5.695,
       "freight_index": 134.4,
       "raw_payload": {
@@ -208,142 +320,164 @@
         "icao": "KSDF",
         "tracked_flights": [
           {
-            "callsign": "UPS5233",
-            "type": "B752",
-            "alt_ft": 1375,
-            "speed_kt": 115.0,
-            "vert_rate_fpm": -640,
-            "phase": "Approach",
-            "lat": 38.2256,
-            "lon": -85.7445
-          },
-          {
-            "callsign": "UPS5481",
-            "type": "N/A",
-            "alt_ft": 0,
-            "speed_kt": 13.2,
-            "vert_rate_fpm": 0,
-            "phase": "Ground/Taxi",
-            "lat": 38.1739,
-            "lon": -85.7398
-          },
-          {
-            "callsign": "EDV5441",
-            "type": "CRJ7",
-            "alt_ft": 0,
-            "speed_kt": 13.2,
-            "vert_rate_fpm": -64,
-            "phase": "Ground/Taxi",
-            "lat": 38.1713,
-            "lon": -85.7271
-          },
-          {
-            "callsign": "CXK440",
-            "type": "C172",
-            "alt_ft": 1225,
-            "speed_kt": 105.3,
-            "vert_rate_fpm": -128,
+            "callsign": "RPA4469",
+            "type": "E75L",
+            "alt_ft": 2500,
+            "speed_kt": 172.8,
+            "vert_rate_fpm": 128,
             "phase": "Terminal Level",
-            "lat": 38.378,
-            "lon": -85.657
+            "lat": 38.2899,
+            "lon": -85.7825
           },
           {
             "callsign": "N739UM",
             "type": "C172",
-            "alt_ft": 675,
-            "speed_kt": 63.0,
-            "vert_rate_fpm": -384,
-            "phase": "Approach",
-            "lat": 38.2318,
-            "lon": -85.6556
-          },
-          {
-            "callsign": "RPA3685",
-            "type": "E75L",
-            "alt_ft": 4000,
-            "speed_kt": 245.5,
+            "alt_ft": 2500,
+            "speed_kt": 126.7,
             "vert_rate_fpm": -64,
             "phase": "Terminal Level",
-            "lat": 38.3179,
-            "lon": -85.6323
+            "lat": 38.233,
+            "lon": -85.7562
           },
           {
-            "callsign": "N62LU",
-            "type": "C72R",
-            "alt_ft": 2650,
-            "speed_kt": 105.4,
-            "vert_rate_fpm": 1344,
-            "phase": "Departure",
-            "lat": 38.2025,
-            "lon": -85.6265
-          },
-          {
-            "callsign": "N980CT",
-            "type": "DV20",
-            "alt_ft": 1100,
-            "speed_kt": 65.5,
-            "vert_rate_fpm": -256,
+            "callsign": "UPS2331",
+            "type": "B763",
+            "alt_ft": 1150,
+            "speed_kt": 120.6,
+            "vert_rate_fpm": -704,
             "phase": "Approach",
-            "lat": 38.2464,
-            "lon": -85.6248
+            "lat": 38.2151,
+            "lon": -85.7409
           },
           {
-            "callsign": "N61890",
+            "callsign": "CXK476",
             "type": "C172",
-            "alt_ft": 1975,
-            "speed_kt": 114.5,
-            "vert_rate_fpm": 0,
-            "phase": "Terminal Level",
-            "lat": 38.3185,
-            "lon": -85.6127
+            "alt_ft": 1150,
+            "speed_kt": 64.3,
+            "vert_rate_fpm": -448,
+            "phase": "Approach",
+            "lat": 38.3936,
+            "lon": -85.7291
           },
           {
-            "callsign": "N704EC",
-            "type": "NG5",
-            "alt_ft": 1550,
-            "speed_kt": 72.4,
-            "vert_rate_fpm": -320,
+            "callsign": "N20312",
+            "type": "C172",
+            "alt_ft": 700,
+            "speed_kt": 60.2,
+            "vert_rate_fpm": -128,
+            "phase": "Terminal Level",
+            "lat": 38.233,
+            "lon": -85.6533
+          },
+          {
+            "callsign": "RPA5643",
+            "type": "E170",
+            "alt_ft": 4000,
+            "speed_kt": 253.5,
+            "vert_rate_fpm": -64,
+            "phase": "Terminal Level",
+            "lat": 38.3326,
+            "lon": -85.6461
+          },
+          {
+            "callsign": "N100PM",
+            "type": "C172",
+            "alt_ft": 2100,
+            "speed_kt": 107.9,
+            "vert_rate_fpm": 768,
+            "phase": "Departure",
+            "lat": 38.355,
+            "lon": -85.6402
+          },
+          {
+            "callsign": "N58MD",
+            "type": "BE58",
+            "alt_ft": 2300,
+            "speed_kt": 125.9,
+            "vert_rate_fpm": -512,
             "phase": "Approach",
-            "lat": 38.2744,
-            "lon": -85.5862
+            "lat": 38.2914,
+            "lon": -85.5268
+          },
+          {
+            "callsign": "UPS5193",
+            "type": "B763",
+            "alt_ft": 6000,
+            "speed_kt": 241.3,
+            "vert_rate_fpm": -192,
+            "phase": "Terminal Level",
+            "lat": 38.2165,
+            "lon": -85.5132
+          },
+          {
+            "callsign": "N36CW",
+            "type": "N/A",
+            "alt_ft": 2775,
+            "speed_kt": 129.1,
+            "vert_rate_fpm": 576,
+            "phase": "Departure",
+            "lat": 38.1736,
+            "lon": -85.4406
           }
         ]
       }
     },
     {
-      "recorded_at": "2026-11-28T14:42:36.852209+00:00",
+      "recorded_at": "2026-11-28T15:35:23.022283+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Commodity Intelligence",
       "hub_type": "corridor_index",
       "region": "Lower Mississippi",
       "status": "Low-Water Draft Restriction Risk",
-      "primary_metric": 36,
-      "secondary_metric": 29,
-      "weather_summary": "Carrollton Stage: 2.9 ft | Baton Rouge Stage: 6.45 ft",
+      "primary_metric": 46,
+      "secondary_metric": 27,
+      "weather_summary": "Carrollton Stage: 2.73 ft | Baton Rouge Stage: 6.46 ft",
       "diesel_price_usd": 5.695,
       "freight_index": 134.4,
       "raw_payload": {
-        "arcturus_congestion_index": 36.3,
+        "arcturus_congestion_index": 45.7,
         "river_gauges": {
           "NORL1": {
             "gauge_id": "NORL1",
             "name": "Mississippi River at New Orleans",
-            "stage_ft": 2.9,
+            "stage_ft": 2.73,
             "flow_kcfs": -999.0,
             "flood_category": "no_flooding",
             "draft_status": "Low-Water Draft Restriction Risk",
-            "max_safe_draft_ft": 46.4,
-            "observed_at": "2026-11-28T13:00:00Z"
+            "max_safe_draft_ft": 46.2,
+            "observed_at": "2026-11-28T14:00:00Z"
           },
           "BTRL1": {
             "gauge_id": "BTRL1",
             "name": "Mississippi River at Baton Rouge",
-            "stage_ft": 6.45,
+            "stage_ft": 6.46,
             "flow_kcfs": 149.0,
             "flood_category": "no_flooding",
             "draft_status": "Optimal Deep-Draft Channel",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2026-11-28T13:00:00Z"
+            "observed_at": "2026-11-28T14:00:00Z"
+          }
+        },
+        "sw_pass_tide": {
+          "station_id": "8760922",
+          "name": "Pilots Station East, SW Pass (Gulf Entrance)",
+          "water_level_ft_mllw": 0.57,
+          "observed_at_gmt": "2026-11-28 15:24"
+        },
+        "usgs_river_discharge": {
+          "07374000": {
+            "site_id": "07374000",
+            "name": "Mississippi River at Baton Rouge, LA",
+            "discharge_cfs": 207000,
+            "tow_impact": "Normal Barge Tow Flow",
+            "observed_at": "2026-11-28T09:15:00.000-06:00"
+          },
+          "07374525": {
+            "site_id": "07374525",
+            "name": "Mississippi River at Belle Chasse, LA",
+            "discharge_cfs": 215000,
+            "tow_impact": "Normal Barge Tow Flow",
+            "observed_at": "2026-11-28T08:30:00.000-06:00"
           }
         },
         "marine_river_alerts": [],
@@ -402,6 +536,26 @@
             "series_id": "WCESTUS1",
             "label": "Commercial Crude Oil Inventories (Thousand Bbl)",
             "value": null
+          },
+          "deep_sea_freight_ppi": {
+            "series_id": "PCU483111483111",
+            "label": "U.S. Deep-Sea Freight Transportation PPI",
+            "value": 572.968
+          },
+          "us_grains_ppi": {
+            "series_id": "WPU012",
+            "label": "U.S. Grains Producer Price Index",
+            "value": 184.811
+          },
+          "mont_belvieu_propane_usd_gal": {
+            "series_id": "DPROPANEMBTX",
+            "label": "Mont Belvieu TX/LA Propane ($/gal)",
+            "value": 0.974
+          },
+          "industrial_metals_ppi": {
+            "series_id": "WPU101",
+            "label": "U.S. Iron, Steel & Industrial Metals PPI",
+            "value": 392.522
           }
         },
         "corridor_vessel_totals": {
