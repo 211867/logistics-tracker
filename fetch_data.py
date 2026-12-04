@@ -1,10 +1,13 @@
 import os
 import json
+import asyncio
 import datetime
 import requests
+import websockets
 from supabase import create_client
 
 FRED_KEY = os.environ.get("FRED_API_KEY", "").strip()
+AIS_KEY = os.environ.get("AISSTREAM_API_KEY", "").strip()
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "").strip()
 
@@ -33,17 +36,9 @@ COMMODITY_SERIES = {
     "henry_hub_natgas_usd_mmbtu": ("DHHNGSP", "Henry Hub Natural Gas ($/MMBtu)"),
     "wti_crude_oil_usd_bbl": ("DCOILWTICO", "WTI Crude Oil ($/bbl)"),
     "mont_belvieu_propane_usd_gal": ("DPROPANEMBTX", "Mont Belvieu TX/LA Propane ($/gal)"),
-    "us_refinery_utilization_pct": ("WPULEUS3", "U.S. Refinery Utilization (%)"),
     "padd3_refinery_utilization_pct": ("WPULP33", "Gulf Coast (PADD 3) Refinery Utilization (%)"),
-    "us_commercial_crude_stocks_kbbl": ("WCESTUS1", "Commercial Crude Oil Inventories (Thousand Bbl)"),
-    "padd3_distillate_stocks_kbbl": ("WDISTP31", "Gulf Coast (PADD 3) Distillate Fuel Stocks (Thousand Bbl)"),
-    "freight_tsi_index": ("TSIFRGHT", "BTS Freight Transportation Services Index"),
     "deep_sea_freight_ppi": ("PCU483111483111", "U.S. Deep-Sea Freight Transportation PPI"),
-    "us_grains_ppi": ("WPU012", "U.S. Grains Producer Price Index"),
-    "industrial_metals_ppi": ("WPU101", "U.S. Iron, Steel & Industrial Metals PPI"),
-    "louisiana_unemployment_rate_pct": ("LAUR", "Louisiana State Unemployment Rate (%)"),
-    "louisiana_nonfarm_payrolls_k": ("LANA", "Louisiana Total Nonfarm Employment (Thousands)"),
-    "louisiana_avg_hourly_earnings_usd": ("SMU22000000500000003", "Louisiana Private Sector Avg Hourly Earnings ($/hr)")
+    "us_grains_ppi": ("WPU012", "U.S. Grains Producer Price Index")
 }
 
 def get_fred_latest(series_id):
@@ -66,7 +61,6 @@ def get_noaa_river_gauge(lid):
         r = requests.get(url, headers={"Accept": "application/json"}, timeout=12).json()
         obs = r.get("status", {}).get("observed", {})
         primary = obs.get("primary")
-        secondary = obs.get("secondary")
         stage_ft = round(float(primary), 2) if primary is not None else None
         if stage_ft is None:
             draft_status, max_safe_draft_ft = "Gauge Unavailable", None
@@ -80,7 +74,6 @@ def get_noaa_river_gauge(lid):
             "gauge_id": lid,
             "name": r.get("name", lid),
             "stage_ft": stage_ft,
-            "flow_kcfs": round(float(secondary), 1) if secondary is not None else None,
             "flood_category": obs.get("floodCategory", "normal"),
             "draft_status": draft_status,
             "max_safe_draft_ft": max_safe_draft_ft,
@@ -166,77 +159,121 @@ def get_faa_delays():
             delays[code] = "Normal Operations"
     return delays
 
-def compute_corridor_congestion_index(carrollton_stage, btr_cfs, marine_alerts, faa_status):
-    river_pts = 15.0 if carrollton_stage is None else (45.0 if carrollton_stage < 3.5 else (28.0 if carrollton_stage < 5.0 else (35.0 if carrollton_stage >= 15.0 else 10.0)))
-    flow_pts = 8.0 if btr_cfs is None else (25.0 if btr_cfs >= 1000000 else (15.0 if btr_cfs >= 700000 else 5.0))
-    alert_pts = min(20.0, len(marine_alerts) * 6.5)
-    air_pts = (6.0 if "Delay" in faa_status.get("MSY", "") else 0.0) + (4.0 if "Delay" in faa_status.get("BTR", "") else 0.0)
-    return round(min(100.0, river_pts + flow_pts + alert_pts + air_pts), 1)
+async def get_live_ships():
+    """45-second live AIS ship sweep for New Orleans / Lower Mississippi Corridor + Miami."""
+    vessels_by_port = {"PORT_NOLA": [], "PORT_SOUTH_LA": [], "PORT_BTR": [], "PORT_MIA": []}
+    if not AIS_KEY:
+        return vessels_by_port
+    sub_msg = {
+        "APIKey": AIS_KEY,
+        "BoundingBoxes": [
+            [[29.50, -91.30], [30.55, -89.80]],
+            [[25.65, -80.30], [25.85, -80.05]]
+        ],
+        "FilterMessageTypes": ["PositionReport"]
+    }
+    seen = {}
+    try:
+        async with websockets.connect(f"wss:{DBL}stream.aisstream.io{SLASH}v0{SLASH}stream", open_timeout=15) as ws:
+            await ws.send(json.dumps(sub_msg))
+            end_time = asyncio.get_event_loop().time() + 45
+            while asyncio.get_event_loop().time() < end_time:
+                try:
+                    raw = await asyncio.wait_for(ws.recv(), timeout=5)
+                    msg = json.loads(raw)
+                    meta = msg.get("MetaData", {})
+                    pos = msg.get("Message", {}).get("PositionReport", {})
+                    mmsi = str(meta.get("MMSI", ""))
+                    lat, lon = meta.get("latitude"), meta.get("longitude")
+                    if mmsi and lat and lon:
+                        seen[mmsi] = {
+                            "mmsi": mmsi,
+                            "name": (meta.get("ShipName") or f"VESSEL-{mmsi}").strip(),
+                            "lat": round(float(lat), 5),
+                            "lon": round(float(lon), 5),
+                            "sog": round(float(pos.get("Sog", 0)), 1),
+                            "cog": round(float(pos.get("Cog", 0)), 1)
+                        }
+                except asyncio.TimeoutError:
+                    continue
+    except Exception as e:
+        print(f"AIS sweep error: {e}")
 
-def main():
+    for v in seen.values():
+        if v["lat"] < 27.0:
+            vessels_by_port["PORT_MIA"].append(v)
+        elif v["lat"] >= 30.30:
+            vessels_by_port["PORT_BTR"].append(v)
+        elif v["lon"] <= -90.35:
+            vessels_by_port["PORT_SOUTH_LA"].append(v)
+        else:
+            vessels_by_port["PORT_NOLA"].append(v)
+    return vessels_by_port
+
+def compute_corridor_congestion_index(carrollton_stage, btr_cfs, marine_alerts, faa_status, ship_count):
+    river_pts = 15.0 if carrollton_stage is None else (40.0 if carrollton_stage < 3.5 else (25.0 if carrollton_stage < 5.0 else (30.0 if carrollton_stage >= 15.0 else 10.0)))
+    flow_pts = 8.0 if btr_cfs is None else (20.0 if btr_cfs >= 1000000 else (12.0 if btr_cfs >= 700000 else 5.0))
+    ship_pts = min(20.0, ship_count * 0.4)
+    alert_pts = min(15.0, len(marine_alerts) * 5.0)
+    air_pts = (3.0 if "Delay" in faa_status.get("MSY", "") else 0.0) + (2.0 if "Delay" in faa_status.get("BTR", "") else 0.0)
+    return round(min(100.0, river_pts + flow_pts + ship_pts + alert_pts + air_pts), 1)
+
+async def main():
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     commodities = {k: {"series_id": sid, "label": lbl, "value": get_fred_latest(sid)} for k, (sid, lbl) in COMMODITY_SERIES.items()}
     diesel = commodities["us_retail_diesel_usd_gal"]["value"]
-    freight_idx = commodities["freight_tsi_index"]["value"]
 
     river_gauges = {"NORL1": get_noaa_river_gauge("NORL1"), "BTRL1": get_noaa_river_gauge("BTRL1")}
     sw_pass_tide = get_noaa_sw_pass_tide()
     usgs_discharge = get_usgs_river_discharge()
     marine_alerts = get_nws_marine_river_alerts()
     faa_status = get_faa_delays()
+    ships_by_port = await get_live_ships()
 
+    corridor_ships = len(ships_by_port["PORT_NOLA"]) + len(ships_by_port["PORT_SOUTH_LA"]) + len(ships_by_port["PORT_BTR"])
     btr_cfs = usgs_discharge.get("07374000", {}).get("discharge_cfs")
-    congestion_index = compute_corridor_congestion_index(river_gauges["NORL1"].get("stage_ft"), btr_cfs, marine_alerts, faa_status)
+    congestion_index = compute_corridor_congestion_index(river_gauges["NORL1"].get("stage_ft"), btr_cfs, marine_alerts, faa_status, corridor_ships)
 
     rows = []
     for code, cfg in PORTS.items():
         gauge_key = "BTRL1" if code == "PORT_BTR" else "NORL1"
         stage_val = river_gauges[gauge_key].get("stage_ft")
         draft_stat = river_gauges[gauge_key].get("draft_status", "Channel Nominal")
+        port_vessels = ships_by_port.get(code,)
         rows.append({
             "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "seaport", "region": cfg["region"],
-            "status": draft_stat, "primary_metric": int(round((stage_val or 0) * 10)), "secondary_metric": len(marine_alerts),
-            "weather_summary": get_noaa_weather(cfg["lat"], cfg["lon"]), "diesel_price_usd": diesel, "freight_index": freight_idx,
-            "raw_payload": {"river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
+            "status": draft_stat, "primary_metric": len(port_vessels), "secondary_metric": int(round((stage_val or 0) * 10)),
+            "weather_summary": get_noaa_weather(cfg["lat"], cfg["lon"]), "diesel_price_usd": diesel, "freight_index": congestion_index,
+            "raw_payload": {"vessels": port_vessels, "river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
         })
 
-    for code, cfg in PORTS.items():
-        weather = get_noaa_weather(cfg["lat"], cfg["lon"])
-        if code == "PORT_MIA":
-            mia_tide = get_noaa_sw_pass_tide()  # Or keep focused strictly on LA ports
-            stage_val = sw_pass_tide.get("water_level_ft_mllw")
-            draft_stat = "Coastal Tide Nominal"
-            gauge_payload = sw_pass_tide
-        else:
-            gauge_key = "BTRL1" if code == "PORT_BTR" else "NORL1"
-            stage_val = river_gauges[gauge_key].get("stage_ft")
-            draft_stat = river_gauges[gauge_key].get("draft_status", "Channel Nominal")
-            gauge_payload = river_gauges[gauge_key]
+    for code, cfg in AIRPORTS.items():
+        status = faa_status.get(code, "Normal Operations")
         rows.append({
-            "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "seaport", "region": cfg["region"],
-            "status": draft_stat, "primary_metric": int(round((stage_val or 0) * 10)), "secondary_metric": len(marine_alerts),
-            "weather_summary": weather, "diesel_price_usd": diesel, "freight_index": freight_idx,
-            "raw_payload": {"river_gauge": gauge_payload, "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
+            "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "airport", "region": cfg["region"],
+            "status": status, "primary_metric": 0 if "Normal" in status else 1, "secondary_metric": 1 if "Delay" in status else 0,
+            "weather_summary": get_noaa_weather(cfg["lat"], cfg["lon"]), "diesel_price_usd": diesel, "freight_index": congestion_index,
+            "raw_payload": {"faa_status": status, "icao": cfg["icao"]}
         })
 
     rows.append({
-        "recorded_at": now_iso, "hub_code": "LA_CORRIDOR_ECON", "hub_name": "Lower Mississippi River & Louisiana Commodity Intelligence",
+        "recorded_at": now_iso, "hub_code": "LA_CORRIDOR_ECON", "hub_name": "Lower Mississippi River & Louisiana Corridor Intelligence",
         "hub_type": "corridor_index", "region": "Lower Mississippi", "status": river_gauges["NORL1"].get("draft_status", "Telemetry Nominal"),
-        "primary_metric": int(round(congestion_index)), "secondary_metric": int(round((river_gauges["NORL1"].get("stage_ft") or 0) * 10)),
+        "primary_metric": int(round(congestion_index)), "secondary_metric": corridor_ships,
         "weather_summary": f"Carrollton Stage: {river_gauges['NORL1'].get('stage_ft')} ft | Baton Rouge Stage: {river_gauges['BTRL1'].get('stage_ft')} ft",
-        "diesel_price_usd": diesel, "freight_index": freight_idx,
+        "diesel_price_usd": diesel, "freight_index": congestion_index,
         "raw_payload": {"arcturus_congestion_index": congestion_index, "river_gauges": river_gauges, "sw_pass_tide": sw_pass_tide, "usgs_river_discharge": usgs_discharge, "marine_river_alerts": marine_alerts, "commodities": commodities}
     })
 
     if SUPABASE_URL and SUPABASE_KEY:
         sb = create_client(SUPABASE_URL, SUPABASE_KEY)
         sb.table("hub_snapshots").insert(rows).execute()
-        print("Inserted 100% commercial-safe government corridor & commodity rows into Supabase.")
+        print("Inserted live ship, hydrology & corridor rows into Supabase.")
 
-    live_output = {"updated_at": now_iso, "macro": {"diesel_price_usd": diesel, "freight_tsi": freight_idx, "arcturus_congestion_index": congestion_index}, "river_gauges": river_gauges, "sw_pass_tide": sw_pass_tide, "usgs_river_discharge": usgs_discharge, "marine_river_alerts": marine_alerts, "commodities": commodities, "hubs": rows}
+    live_output = {"updated_at": now_iso, "macro": {"diesel_price_usd": diesel, "arcturus_congestion_index": congestion_index}, "river_gauges": river_gauges, "sw_pass_tide": sw_pass_tide, "usgs_river_discharge": usgs_discharge, "marine_river_alerts": marine_alerts, "commodities": commodities, "hubs": rows}
     with open("live.json", "w") as f:
         json.dump(live_output, f, indent=2)
     print("Updated live.json successfully.")
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
