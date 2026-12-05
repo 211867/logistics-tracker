@@ -160,20 +160,21 @@ def get_faa_delays():
     return delays
 
 async def get_live_ships():
-    """90-second live AIS ship sweep (Class A + Class B towboats/tugs) for Lower Mississippi Corridor + Miami."""
+    """90-second AIS sweep filtered strictly to Cruise Ships (60-69), Cargo (70-79), Tankers (80-89) & Tugs (31,32,52)."""
     vessels_by_port = {"PORT_NOLA": [], "PORT_SOUTH_LA": [], "PORT_BTR": [], "PORT_MIA": []}
     if not AIS_KEY:
         return vessels_by_port
     sub_msg = {
         "APIKey": AIS_KEY,
-    "BoundingBoxes": [
-         [[27.50, -93.00], [30.60, -88.00]],
-         [[25.40, -80.40], [26.00, -79.90]]
-     ]
-
-
+        "BoundingBoxes": [
+            [[27.50, -93.00], [30.60, -88.00]],
+            [[25.40, -80.40], [26.00, -79.90]]
+        ]
     }
-    seen = {}
+    allowed_types = set(range(60, 90)) | {31, 32, 52}
+    static_info = {}
+    positions = {}
+
     try:
         async with websockets.connect(f"wss:{DBL}stream.aisstream.io{SLASH}v0{SLASH}stream", open_timeout=15) as ws:
             await ws.send(json.dumps(sub_msg))
@@ -186,10 +187,22 @@ async def get_live_ships():
                     mtype = msg.get("MessageType", "")
                     body = msg.get("Message", {}).get(mtype, {})
                     mmsi = str(meta.get("MMSI", ""))
+                    if not mmsi:
+                        continue
+
+                    if mtype == "ShipStaticData":
+                        dim = body.get("Dimension", {})
+                        length_m = (dim.get("A", 0) or 0) + (dim.get("B", 0) or 0)
+                        static_info[mmsi] = {
+                            "ship_type": body.get("Type"),
+                            "length_m": length_m,
+                            "name": (body.get("Name") or meta.get("ShipName") or f"VESSEL-{mmsi}").strip()
+                        }
+
                     lat = meta.get("latitude") or body.get("Latitude")
                     lon = meta.get("longitude") or body.get("Longitude")
-                    if mmsi and lat and lon:
-                        seen[mmsi] = {
+                    if lat and lon:
+                        positions[mmsi] = {
                             "mmsi": mmsi,
                             "name": (meta.get("ShipName") or f"VESSEL-{mmsi}").strip(),
                             "lat": round(float(lat), 5),
@@ -202,7 +215,19 @@ async def get_live_ships():
     except Exception as e:
         print(f"AIS sweep error: {e}")
 
-    for v in seen.values():
+    for mmsi, v in positions.items():
+        st = static_info.get(mmsi, {})
+        stype = st.get("ship_type")
+        length_m = st.get("length_m", 0)
+        # Keep confirmed commercial/cruise types (60-89, 31, 32, 52) or large ships >= 50m; exclude pleasure/fishing (30, 36, 37)
+        if stype is not None and stype not in allowed_types and length_m < 50:
+            continue
+        if stype in {30, 36, 37}:
+            continue
+        if st.get("name"):
+            v["name"] = st["name"]
+        v["category"] = "Cruise/Passenger" if (stype and 60 <= stype <= 69) else ("Tanker" if (stype and 80 <= stype <= 89) else ("Tug/Tow" if stype in {31, 32, 52} else "Commercial Cargo"))
+
         if v["lat"] < 27.0:
             vessels_by_port["PORT_MIA"].append(v)
         elif v["lat"] >= 30.30:
@@ -211,6 +236,7 @@ async def get_live_ships():
             vessels_by_port["PORT_SOUTH_LA"].append(v)
         else:
             vessels_by_port["PORT_NOLA"].append(v)
+
     return vessels_by_port
 
 def compute_corridor_congestion_index(carrollton_stage, btr_cfs, marine_alerts, faa_status, ship_count):
