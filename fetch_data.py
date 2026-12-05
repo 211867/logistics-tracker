@@ -160,39 +160,40 @@ def get_faa_delays():
     return delays
 
 async def get_live_ships():
-    """45-second live AIS ship sweep for New Orleans / Lower Mississippi Corridor + Miami."""
+    """90-second live AIS ship sweep (Class A + Class B towboats/tugs) for Lower Mississippi Corridor + Miami."""
     vessels_by_port = {"PORT_NOLA": [], "PORT_SOUTH_LA": [], "PORT_BTR": [], "PORT_MIA": []}
     if not AIS_KEY:
         return vessels_by_port
     sub_msg = {
         "APIKey": AIS_KEY,
         "BoundingBoxes": [
-            [[29.50, -91.30], [30.55, -89.80]],
-            [[25.65, -80.30], [25.85, -80.05]]
-        ],
-        "FilterMessageTypes": ["PositionReport"]
+            [[29.00, -91.40], [30.60, -89.20]],
+            [[25.60, -80.35], [25.90, -80.00]]
+        ]
     }
     seen = {}
     try:
         async with websockets.connect(f"wss:{DBL}stream.aisstream.io{SLASH}v0{SLASH}stream", open_timeout=15) as ws:
             await ws.send(json.dumps(sub_msg))
-            end_time = asyncio.get_event_loop().time() + 45
+            end_time = asyncio.get_event_loop().time() + 90
             while asyncio.get_event_loop().time() < end_time:
                 try:
                     raw = await asyncio.wait_for(ws.recv(), timeout=5)
                     msg = json.loads(raw)
                     meta = msg.get("MetaData", {})
-                    pos = msg.get("Message", {}).get("PositionReport", {})
+                    mtype = msg.get("MessageType", "")
+                    body = msg.get("Message", {}).get(mtype, {})
                     mmsi = str(meta.get("MMSI", ""))
-                    lat, lon = meta.get("latitude"), meta.get("longitude")
+                    lat = meta.get("latitude") or body.get("Latitude")
+                    lon = meta.get("longitude") or body.get("Longitude")
                     if mmsi and lat and lon:
                         seen[mmsi] = {
                             "mmsi": mmsi,
                             "name": (meta.get("ShipName") or f"VESSEL-{mmsi}").strip(),
                             "lat": round(float(lat), 5),
                             "lon": round(float(lon), 5),
-                            "sog": round(float(pos.get("Sog", 0)), 1),
-                            "cog": round(float(pos.get("Cog", 0)), 1)
+                            "sog": round(float(body.get("Sog", 0)), 1),
+                            "cog": round(float(body.get("Cog", 0)), 1)
                         }
                 except asyncio.TimeoutError:
                     continue
