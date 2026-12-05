@@ -215,18 +215,23 @@ async def get_live_ships():
     except Exception as e:
         print(f"AIS sweep error: {e}")
 
-    for mmsi, v in positions.items():
+        for mmsi, v in positions.items():
         st = static_info.get(mmsi, {})
         stype = st.get("ship_type")
         length_m = st.get("length_m", 0)
-        # Keep confirmed commercial/cruise types (60-89, 31, 32, 52) or large ships >= 50m; exclude pleasure/fishing (30, 36, 37)
-        if stype is not None and stype not in allowed_types and length_m < 50:
-            continue
+        # Strictly exclude confirmed fishing/pleasure craft (30, 36, 37) and tiny <30m boats
         if stype in {30, 36, 37}:
+            continue
+        if stype is not None and stype not in allowed_types and length_m < 30:
             continue
         if st.get("name"):
             v["name"] = st["name"]
-        v["category"] = "Cruise/Passenger" if (stype and 60 <= stype <= 69) else ("Tanker" if (stype and 80 <= stype <= 89) else ("Tug/Tow" if stype in {31, 32, 52} else "Commercial Cargo"))
+        v["category"] = (
+            "Cruise/Passenger" if (stype and 60 <= stype <= 69)
+            else "Tanker" if (stype and 80 <= stype <= 89)
+            else "Tug/Tow" if stype in {31, 32, 52}
+            else "Commercial Vessel"
+        )
 
         if v["lat"] < 27.0:
             vessels_by_port["PORT_MIA"].append(v)
