@@ -215,11 +215,10 @@ async def get_live_ships():
     except Exception as e:
         print(f"AIS sweep error: {e}")
 
-        for mmsi, v in positions.items():
+    for mmsi, v in positions.items():
         st = static_info.get(mmsi, {})
         stype = st.get("ship_type")
         length_m = st.get("length_m", 0)
-        # Strictly exclude confirmed fishing/pleasure craft (30, 36, 37) and tiny <30m boats
         if stype in {30, 36, 37}:
             continue
         if stype is not None and stype not in allowed_types and length_m < 30:
@@ -243,6 +242,7 @@ async def get_live_ships():
             vessels_by_port["PORT_NOLA"].append(v)
 
     return vessels_by_port
+
 
 def compute_corridor_congestion_index(carrollton_stage, btr_cfs, marine_alerts, faa_status, ship_count):
     river_pts = 15.0 if carrollton_stage is None else (40.0 if carrollton_stage < 3.5 else (25.0 if carrollton_stage < 5.0 else (30.0 if carrollton_stage >= 15.0 else 10.0)))
