@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T10:25:34.384856+00:00",
+  "updated_at": "2026-12-05T11:23:41.908782+00:00",
   "macro": {
     "diesel_price_usd": 5.474,
     "arcturus_congestion_index": 63.0
@@ -8,11 +8,11 @@
     "NORL1": {
       "gauge_id": "NORL1",
       "name": "Mississippi River at New Orleans",
-      "stage_ft": 2.57,
+      "stage_ft": 2.41,
       "flood_category": "no_flooding",
       "draft_status": "Low-Water Draft Restriction Risk",
-      "max_safe_draft_ft": 46.1,
-      "observed_at": "2026-12-05T09:00:00Z"
+      "max_safe_draft_ft": 45.9,
+      "observed_at": "2026-12-05T10:00:00Z"
     },
     "BTRL1": {
       "gauge_id": "BTRL1",
@@ -27,11 +27,17 @@
   "sw_pass_tide": {
     "station_id": "8760922",
     "name": "Pilots Station East, SW Pass",
-    "water_level_ft_mllw": 1.02,
-    "observed_at_gmt": "2026-12-05 10:12"
+    "water_level_ft_mllw": 1.04,
+    "observed_at_gmt": "2026-12-05 11:12"
   },
   "usgs_river_discharge": {},
   "marine_river_alerts": [
+    {
+      "event": "Dense Fog Advisory",
+      "severity": "Moderate",
+      "area": "Vernon; Rapides; Avoyelles; Beauregard; Allen; Evangeline; St. Landry; Lafayette; Upper St. Martin; Lower St. Martin; We",
+      "headline": "Dense Fog Advisory issued December 5 at 4:32AM CST until December 5 at 9:00AM CST by NWS Lake Charles LA"
+    },
     {
       "event": "Dense Fog Advisory",
       "severity": "Moderate",
@@ -49,18 +55,6 @@
       "severity": "Moderate",
       "area": "Hempstead; Nevada; Miller; Lafayette; Columbia; Union; Caddo; Bossier; Webster; Claiborne; Lincoln; Union; De Soto; Red ",
       "headline": "Dense Fog Advisory issued December 4 at 8:52PM CST until December 5 at 9:00AM CST by NWS Shreveport LA"
-    },
-    {
-      "event": "Dense Fog Advisory",
-      "severity": "Moderate",
-      "area": "Lafayette; Upper St. Martin; Lower St. Martin; West Cameron; East Cameron; Northern Calcasieu; Northern Jefferson Davis;",
-      "headline": "Dense Fog Advisory issued December 4 at 8:31PM CST until December 5 at 9:00AM CST by NWS Lake Charles LA"
-    },
-    {
-      "event": "Dense Fog Advisory",
-      "severity": "Moderate",
-      "area": "Vernon; Rapides; Avoyelles; Beauregard; Allen; Evangeline; St. Landry; Tyler; Hardin; Northern Jasper; Northern Newton; ",
-      "headline": "Dense Fog Advisory issued December 4 at 8:31PM CST until December 5 at 9:00AM CST by NWS Lake Charles LA"
     }
   ],
   "commodities": {
@@ -107,14 +101,14 @@
   },
   "hubs": [
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
       "region": "Gulf Coast",
       "status": "Low-Water Draft Restriction Risk",
       "primary_metric": 0,
-      "secondary_metric": 26,
+      "secondary_metric": 24,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.474,
       "freight_index": 63.0,
@@ -123,23 +117,23 @@
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 2.57,
+          "stage_ft": 2.41,
           "flood_category": "no_flooding",
           "draft_status": "Low-Water Draft Restriction Risk",
-          "max_safe_draft_ft": 46.1,
-          "observed_at": "2026-12-05T09:00:00Z"
+          "max_safe_draft_ft": 45.9,
+          "observed_at": "2026-12-05T10:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.02,
-          "observed_at_gmt": "2026-12-05 10:12"
+          "water_level_ft_mllw": 1.04,
+          "observed_at_gmt": "2026-12-05 11:12"
         },
-        "active_marine_alerts": 5
+        "active_marine_alerts": 4
       }
     },
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
@@ -164,21 +158,21 @@
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.02,
-          "observed_at_gmt": "2026-12-05 10:12"
+          "water_level_ft_mllw": 1.04,
+          "observed_at_gmt": "2026-12-05 11:12"
         },
-        "active_marine_alerts": 5
+        "active_marine_alerts": 4
       }
     },
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
       "region": "Lower Mississippi",
       "status": "Low-Water Draft Restriction Risk",
       "primary_metric": 0,
-      "secondary_metric": 26,
+      "secondary_metric": 24,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.474,
       "freight_index": 63.0,
@@ -187,168 +181,208 @@
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 2.57,
+          "stage_ft": 2.41,
           "flood_category": "no_flooding",
           "draft_status": "Low-Water Draft Restriction Risk",
-          "max_safe_draft_ft": 46.1,
-          "observed_at": "2026-12-05T09:00:00Z"
+          "max_safe_draft_ft": 45.9,
+          "observed_at": "2026-12-05T10:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.02,
-          "observed_at_gmt": "2026-12-05 10:12"
+          "water_level_ft_mllw": 1.04,
+          "observed_at_gmt": "2026-12-05 11:12"
         },
-        "active_marine_alerts": 5
+        "active_marine_alerts": 4
       }
     },
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
       "region": "Southeast",
       "status": "Low-Water Draft Restriction Risk",
-      "primary_metric": 48,
-      "secondary_metric": 26,
+      "primary_metric": 42,
+      "secondary_metric": 24,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.474,
       "freight_index": 63.0,
       "raw_payload": {
         "vessels": [
           {
-            "mmsi": "319844000",
-            "name": "PATIENCE",
-            "lat": 25.7863,
-            "lon": -80.17992,
-            "sog": 0.0,
-            "cog": 238.3
-          },
-          {
-            "mmsi": "367750150",
-            "name": "CAPT BABUN",
-            "lat": 25.79675,
-            "lon": -80.24621,
-            "sog": 0.2,
-            "cog": 118.1
-          },
-          {
-            "mmsi": "339000334",
-            "name": "SHE'S A 10 TOO",
-            "lat": 25.77316,
-            "lon": -80.14306,
+            "mmsi": "368056450",
+            "name": "VESSEL-368056450",
+            "lat": 25.77153,
+            "lon": -80.1404,
             "sog": 0.0,
             "cog": 0.0
-          },
-          {
-            "mmsi": "368428790",
-            "name": "VESSEL-368428790",
-            "lat": 25.75538,
-            "lon": -80.14079,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "368200310",
-            "name": "VESSEL-368200310",
-            "lat": 25.77163,
-            "lon": -80.14039,
-            "sog": 0.0,
-            "cog": 360.0
           },
           {
             "mmsi": "368418950",
             "name": "OPUS",
-            "lat": 25.78225,
-            "lon": -80.18769,
+            "lat": 25.78224,
+            "lon": -80.1877,
             "sog": 0.0,
             "cog": 360.0
           },
           {
-            "mmsi": "319006200",
-            "name": "EMPRESS",
-            "lat": 25.81928,
-            "lon": -80.12321,
-            "sog": 0.0,
-            "cog": 105.2
+            "mmsi": "367482470",
+            "name": "OSCEOLA",
+            "lat": 25.76782,
+            "lon": -80.16695,
+            "sog": 1.2,
+            "cog": 228.8
           },
           {
-            "mmsi": "368311860",
-            "name": "VESSEL-368311860",
-            "lat": 25.67377,
-            "lon": -80.16463,
+            "mmsi": "339219000",
+            "name": "VESSEL-339219000",
+            "lat": 25.77261,
+            "lon": -80.14248,
             "sog": 0.0,
-            "cog": 118.8
+            "cog": 360.0
           },
           {
-            "mmsi": "368117510",
-            "name": "PELICAN II",
-            "lat": 25.77174,
-            "lon": -80.15168,
+            "mmsi": "378353000",
+            "name": "VESSEL-378353000",
+            "lat": 25.77772,
+            "lon": -80.20635,
+            "sog": 0.0,
+            "cog": 360.0
+          },
+          {
+            "mmsi": "319447000",
+            "name": "KISSES",
+            "lat": 25.78627,
+            "lon": -80.17973,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "368102870",
-            "name": "BAYOU TECHE",
-            "lat": 25.76405,
-            "lon": -80.1416,
+            "mmsi": "368558000",
+            "name": "VESSEL-368558000",
+            "lat": 25.76945,
+            "lon": -80.14008,
             "sog": 0.0,
-            "cog": 13.1
+            "cog": 360.0
           },
           {
-            "mmsi": "338541673",
-            "name": "VESSEL-338541673",
-            "lat": 25.79618,
-            "lon": -80.14489,
-            "sog": 0.0,
-            "cog": 0.0
+            "mmsi": "339023403",
+            "name": "VESSEL-339023403",
+            "lat": 25.78894,
+            "lon": -80.15611,
+            "sog": 0.1,
+            "cog": 360.0
           },
           {
             "mmsi": "538071937",
             "name": "DEFIANT",
-            "lat": 25.77213,
+            "lat": 25.77218,
             "lon": -80.14193,
-            "sog": 0.0,
-            "cog": 334.6
-          },
-          {
-            "mmsi": "368494320",
-            "name": "VESSEL-368494320",
-            "lat": 25.77045,
-            "lon": -80.1394,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "368179250",
-            "name": "SEAHAWK",
-            "lat": 25.76412,
-            "lon": -80.14426,
+            "mmsi": "339291000",
+            "name": "VESSEL-339291000",
+            "lat": 25.78486,
+            "lon": -80.17896,
             "sog": 0.0,
             "cog": 360.0
           },
           {
-            "mmsi": "338553173",
-            "name": "TATOLLA",
-            "lat": 25.78266,
-            "lon": -80.16593,
+            "mmsi": "303409000",
+            "name": "R TEASE",
+            "lat": 25.85261,
+            "lon": -80.12632,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "538013170",
-            "name": "BATANGAS STAR",
-            "lat": 25.76446,
-            "lon": -80.1421,
+            "mmsi": "311001178",
+            "name": "ICON OF THE SEAS",
+            "lat": 25.77211,
+            "lon": -80.15697,
+            "sog": 0.0,
+            "cog": 25.6
+          },
+          {
+            "mmsi": "367168190",
+            "name": "GRAND LUXE",
+            "lat": 25.77275,
+            "lon": -80.1848,
+            "sog": 0.1,
+            "cog": 236.1
+          },
+          {
+            "mmsi": "339000338",
+            "name": "MINE GAMES",
+            "lat": 25.7862,
+            "lon": -80.1795,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "368444710",
-            "name": "BAZINGA",
-            "lat": 25.77197,
-            "lon": -80.14065,
+            "mmsi": "538071479",
+            "name": "PERSISTENCE",
+            "lat": 25.76847,
+            "lon": -80.13944,
+            "sog": 0.0,
+            "cog": 360.0
+          },
+          {
+            "mmsi": "368489430",
+            "name": "SAOL GO BREA",
+            "lat": 25.77147,
+            "lon": -80.14055,
+            "sog": 0.0,
+            "cog": 0.0
+          },
+          {
+            "mmsi": "319155500",
+            "name": "SIXTH SENSE",
+            "lat": 25.77164,
+            "lon": -80.14202,
+            "sog": 0.0,
+            "cog": 0.0
+          },
+          {
+            "mmsi": "368337550",
+            "name": "ABBENTURES2",
+            "lat": 25.77148,
+            "lon": -80.14148,
+            "sog": 0.0,
+            "cog": 0.0
+          },
+          {
+            "mmsi": "319055900",
+            "name": "GALAXY",
+            "lat": 25.78496,
+            "lon": -80.17923,
+            "sog": 0.0,
+            "cog": 0.0
+          },
+          {
+            "mmsi": "366872810",
+            "name": "BISCAYNE LADY",
+            "lat": 25.7794,
+            "lon": -80.18381,
+            "sog": 0.0,
+            "cog": 360.0
+          },
+          {
+            "mmsi": "319285400",
+            "name": "T/T ENTERPRISE",
+            "lat": 25.79623,
+            "lon": -80.14641,
+            "sog": 0.0,
+            "cog": 0.0
+          },
+          {
+            "mmsi": "319064900",
+            "name": "OKTO",
+            "lat": 25.75716,
+            "lon": -80.14185,
             "sog": 0.0,
             "cog": 0.0
           },
@@ -356,247 +390,159 @@
             "mmsi": "339339000",
             "name": "M/Y BACCHUS",
             "lat": 25.794,
-            "lon": -80.14588,
-            "sog": 0.0,
-            "cog": 333.8
-          },
-          {
-            "mmsi": "538071479",
-            "name": "PERSISTENCE",
-            "lat": 25.76847,
-            "lon": -80.13941,
-            "sog": 0.0,
-            "cog": 360.0
-          },
-          {
-            "mmsi": "338474839",
-            "name": "SHINE V",
-            "lat": 25.77337,
-            "lon": -80.14266,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "370039000",
-            "name": "CARNIVAL HORIZON",
-            "lat": 25.78354,
-            "lon": -80.18123,
+            "lon": -80.14587,
             "sog": 0.0,
             "cog": 0.0
           },
           {
             "mmsi": "367315540",
             "name": "FLAMINGO",
-            "lat": 25.76436,
-            "lon": -80.14582,
+            "lat": 25.76438,
+            "lon": -80.14585,
+            "sog": 0.0,
+            "cog": 0.0
+          },
+          {
+            "mmsi": "303455000",
+            "name": "UTOPIA IV",
+            "lat": 25.80714,
+            "lon": -80.14012,
+            "sog": 0.0,
+            "cog": 117.3
+          },
+          {
+            "mmsi": "339000211",
+            "name": "FIVE PALMS",
+            "lat": 25.80005,
+            "lon": -80.14014,
             "sog": 0.0,
             "cog": 360.0
           },
           {
-            "mmsi": "339118000",
-            "name": "JESTER",
-            "lat": 25.78648,
-            "lon": -80.18028,
-            "sog": 0.0,
-            "cog": 13.6
-          },
-          {
-            "mmsi": "338557173",
-            "name": "ONE MORE TIME",
-            "lat": 25.78267,
-            "lon": -80.17153,
+            "mmsi": "338190366",
+            "name": "VESSEL-338190366",
+            "lat": 25.7947,
+            "lon": -80.14534,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "368498690",
-            "name": "DWAVE",
-            "lat": 25.77192,
-            "lon": -80.1407,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "319279200",
-            "name": "IRON GRYPHON",
-            "lat": 25.785,
+            "mmsi": "378113414",
+            "name": "VESSEL-378113414",
+            "lat": 25.78511,
             "lon": -80.17874,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "366872110",
-            "name": "HERON",
-            "lat": 25.76438,
-            "lon": -80.14633,
+            "mmsi": "245304000",
+            "name": "ZUIDERDAM",
+            "lat": 25.77877,
+            "lon": -80.17054,
+            "sog": 5.9,
+            "cog": 294.3
+          },
+          {
+            "mmsi": "377117000",
+            "name": "HOMECOMING",
+            "lat": 25.77756,
+            "lon": -80.20592,
+            "sog": 0.0,
+            "cog": 0.0
+          },
+          {
+            "mmsi": "368480980",
+            "name": "VESSEL-368480980",
+            "lat": 25.72942,
+            "lon": -80.23211,
             "sog": 0.0,
             "cog": 360.0
           },
           {
-            "mmsi": "319158600",
-            "name": "SEALYON",
-            "lat": 25.78568,
-            "lon": -80.1788,
+            "mmsi": "248062000",
+            "name": "HERAKLES",
+            "lat": 25.78622,
+            "lon": -80.17939,
             "sog": 0.0,
-            "cog": 0.0
+            "cog": 302.3
           },
           {
             "mmsi": "319302600",
             "name": "DREAM",
-            "lat": 25.78476,
-            "lon": -80.17917,
+            "lat": 25.78475,
+            "lon": -80.17919,
             "sog": 0.0,
-            "cog": 0.0
+            "cog": 138.6
           },
           {
-            "mmsi": "378111887",
-            "name": "VESSEL-378111887",
-            "lat": 25.82398,
-            "lon": -80.12367,
+            "mmsi": "352898739",
+            "name": "COSTA VI",
+            "lat": 25.801,
+            "lon": -80.25148,
             "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "367653620",
-            "name": "PAYTON GRACE MORAN",
-            "lat": 25.76597,
-            "lon": -80.14661,
-            "sog": 0.0,
-            "cog": 278.6
-          },
-          {
-            "mmsi": "338541113",
-            "name": "DARE TO DREAM",
-            "lat": 25.77905,
-            "lon": -80.20892,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "339000260",
-            "name": "BLUE MOON II",
-            "lat": 25.68578,
-            "lon": -80.17333,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "368190870",
-            "name": "IMPULSIVE DECISION",
-            "lat": 25.70416,
-            "lon": -80.2526,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "319121400",
-            "name": "AXTANA",
-            "lat": 25.82355,
-            "lon": -80.13702,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "538072629",
-            "name": "CIAOS",
-            "lat": 25.78807,
-            "lon": -80.16226,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "319306300",
-            "name": "VESSEL-319306300",
-            "lat": 25.79546,
-            "lon": -80.14603,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "338525773",
-            "name": "TRUE NORTH",
-            "lat": 25.7954,
-            "lon": -80.14636,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "538072802",
-            "name": "SYNESTHESIA",
-            "lat": 25.78512,
-            "lon": -80.17881,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "339571000",
-            "name": "SHEPSL XII",
-            "lat": 25.7375,
-            "lon": -80.17851,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "319447000",
-            "name": "KISSES",
-            "lat": 25.78626,
-            "lon": -80.17972,
-            "sog": 0.0,
-            "cog": 280.9
-          },
-          {
-            "mmsi": "368385680",
-            "name": "VESSEL-368385680",
-            "lat": 25.77192,
-            "lon": -80.14112,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "367750250",
-            "name": "VESSEL-367750250",
-            "lat": 25.72468,
-            "lon": -80.23424,
-            "sog": 0.0,
-            "cog": 0.0
-          },
-          {
-            "mmsi": "368058040",
-            "name": "CALDWELL",
-            "lat": 25.77653,
-            "lon": -80.1689,
-            "sog": 0.0,
-            "cog": 0.0
+            "cog": 360.0
           },
           {
             "mmsi": "338134768",
             "name": "VESSEL-338134768",
-            "lat": 25.77814,
-            "lon": -80.18468,
-            "sog": 0.0,
-            "cog": 249.4
-          },
-          {
-            "mmsi": "636014222",
-            "name": "ROTTERDAM",
-            "lat": 25.76592,
-            "lon": -80.15397,
+            "lat": 25.77815,
+            "lon": -80.18467,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "338926406",
-            "name": "CGC PAUL CLARK",
-            "lat": 25.76962,
-            "lon": -80.14496,
+            "mmsi": "339915000",
+            "name": "VESSEL-339915000",
+            "lat": 25.78531,
+            "lon": -80.17864,
+            "sog": 0.0,
+            "cog": 147.6
+          },
+          {
+            "mmsi": "367627450",
+            "name": "GEORGE T MORAN",
+            "lat": 25.76598,
+            "lon": -80.1462,
+            "sog": 0.0,
+            "cog": 138.8
+          },
+          {
+            "mmsi": "255802970",
+            "name": "CYGNUS",
+            "lat": 25.77583,
+            "lon": -80.20282,
+            "sog": 3.3,
+            "cog": 136.2
+          },
+          {
+            "mmsi": "538072716",
+            "name": "VESSEL-538072716",
+            "lat": 25.77126,
+            "lon": -80.14041,
+            "sog": 0.0,
+            "cog": 360.0
+          },
+          {
+            "mmsi": "232069357",
+            "name": "BREEZE OF LONDON",
+            "lat": 25.78598,
+            "lon": -80.18,
             "sog": 0.0,
             "cog": 0.0
           },
           {
-            "mmsi": "367765670",
-            "name": "VESSEL-367765670",
-            "lat": 25.70344,
-            "lon": -80.25101,
+            "mmsi": "319182900",
+            "name": "LADY K",
+            "lat": 25.78571,
+            "lon": -80.18011,
+            "sog": 0.0,
+            "cog": 318.2
+          },
+          {
+            "mmsi": "338541673",
+            "name": "BIG DADDY",
+            "lat": 25.79625,
+            "lon": -80.14487,
             "sog": 0.0,
             "cog": 0.0
           }
@@ -604,23 +550,23 @@
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 2.57,
+          "stage_ft": 2.41,
           "flood_category": "no_flooding",
           "draft_status": "Low-Water Draft Restriction Risk",
-          "max_safe_draft_ft": 46.1,
-          "observed_at": "2026-12-05T09:00:00Z"
+          "max_safe_draft_ft": 45.9,
+          "observed_at": "2026-12-05T10:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.02,
-          "observed_at_gmt": "2026-12-05 10:12"
+          "water_level_ft_mllw": 1.04,
+          "observed_at_gmt": "2026-12-05 11:12"
         },
-        "active_marine_alerts": 5
+        "active_marine_alerts": 4
       }
     },
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
@@ -637,7 +583,7 @@
       }
     },
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "BTR",
       "hub_name": "Baton Rouge Metropolitan Airport",
       "hub_type": "airport",
@@ -654,7 +600,7 @@
       }
     },
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -671,7 +617,7 @@
       }
     },
     {
-      "recorded_at": "2026-12-05T10:25:34.384856+00:00",
+      "recorded_at": "2026-12-05T11:23:41.908782+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Corridor Intelligence",
       "hub_type": "corridor_index",
@@ -679,7 +625,7 @@
       "status": "Low-Water Draft Restriction Risk",
       "primary_metric": 63,
       "secondary_metric": 0,
-      "weather_summary": "Carrollton Stage: 2.57 ft | Baton Rouge Stage: 6.44 ft",
+      "weather_summary": "Carrollton Stage: 2.41 ft | Baton Rouge Stage: 6.44 ft",
       "diesel_price_usd": 5.474,
       "freight_index": 63.0,
       "raw_payload": {
@@ -688,11 +634,11 @@
           "NORL1": {
             "gauge_id": "NORL1",
             "name": "Mississippi River at New Orleans",
-            "stage_ft": 2.57,
+            "stage_ft": 2.41,
             "flood_category": "no_flooding",
             "draft_status": "Low-Water Draft Restriction Risk",
-            "max_safe_draft_ft": 46.1,
-            "observed_at": "2026-12-05T09:00:00Z"
+            "max_safe_draft_ft": 45.9,
+            "observed_at": "2026-12-05T10:00:00Z"
           },
           "BTRL1": {
             "gauge_id": "BTRL1",
@@ -707,11 +653,17 @@
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.02,
-          "observed_at_gmt": "2026-12-05 10:12"
+          "water_level_ft_mllw": 1.04,
+          "observed_at_gmt": "2026-12-05 11:12"
         },
         "usgs_river_discharge": {},
         "marine_river_alerts": [
+          {
+            "event": "Dense Fog Advisory",
+            "severity": "Moderate",
+            "area": "Vernon; Rapides; Avoyelles; Beauregard; Allen; Evangeline; St. Landry; Lafayette; Upper St. Martin; Lower St. Martin; We",
+            "headline": "Dense Fog Advisory issued December 5 at 4:32AM CST until December 5 at 9:00AM CST by NWS Lake Charles LA"
+          },
           {
             "event": "Dense Fog Advisory",
             "severity": "Moderate",
@@ -729,18 +681,6 @@
             "severity": "Moderate",
             "area": "Hempstead; Nevada; Miller; Lafayette; Columbia; Union; Caddo; Bossier; Webster; Claiborne; Lincoln; Union; De Soto; Red ",
             "headline": "Dense Fog Advisory issued December 4 at 8:52PM CST until December 5 at 9:00AM CST by NWS Shreveport LA"
-          },
-          {
-            "event": "Dense Fog Advisory",
-            "severity": "Moderate",
-            "area": "Lafayette; Upper St. Martin; Lower St. Martin; West Cameron; East Cameron; Northern Calcasieu; Northern Jefferson Davis;",
-            "headline": "Dense Fog Advisory issued December 4 at 8:31PM CST until December 5 at 9:00AM CST by NWS Lake Charles LA"
-          },
-          {
-            "event": "Dense Fog Advisory",
-            "severity": "Moderate",
-            "area": "Vernon; Rapides; Avoyelles; Beauregard; Allen; Evangeline; St. Landry; Tyler; Hardin; Northern Jasper; Northern Newton; ",
-            "headline": "Dense Fog Advisory issued December 4 at 8:31PM CST until December 5 at 9:00AM CST by NWS Lake Charles LA"
           }
         ],
         "commodities": {
