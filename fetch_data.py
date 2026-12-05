@@ -239,7 +239,7 @@ async def main():
         gauge_key = "BTRL1" if code == "PORT_BTR" else "NORL1"
         stage_val = river_gauges[gauge_key].get("stage_ft")
         draft_stat = river_gauges[gauge_key].get("draft_status", "Channel Nominal")
-        port_vessels = ships_by_port.get(code,)
+        port_vessels = ships_by_port.get(code, [])
         rows.append({
             "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "seaport", "region": cfg["region"],
             "status": draft_stat, "primary_metric": len(port_vessels), "secondary_metric": int(round((stage_val or 0) * 10)),
