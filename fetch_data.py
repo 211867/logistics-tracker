@@ -166,10 +166,12 @@ async def get_live_ships():
         return vessels_by_port
     sub_msg = {
         "APIKey": AIS_KEY,
-        "BoundingBoxes": [
-            [[29.00, -91.40], [30.60, -89.20]],
-            [[25.60, -80.35], [25.90, -80.00]]
-        ]
+    "BoundingBoxes": [
+         [[27.50, -93.00], [30.60, -88.00]],
+         [[25.40, -80.40], [26.00, -79.90]]
+     ]
+
+
     }
     seen = {}
     try:
