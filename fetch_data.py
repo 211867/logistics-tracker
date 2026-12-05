@@ -160,23 +160,25 @@ def get_faa_delays():
     return delays
 
 async def get_live_ships():
-    """90-second AIS sweep filtered strictly to Cruise Ships (60-69), Cargo (70-79), Tankers (80-89) & Tugs (31,32,52)."""
+    """90-second AIS sweep filtered to commercial ships, tankers, cruise liners & tugs."""
     vessels_by_port = {"PORT_NOLA": [], "PORT_SOUTH_LA": [], "PORT_BTR": [], "PORT_MIA": []}
     if not AIS_KEY:
+        print("No AIS_KEY found.")
         return vessels_by_port
     sub_msg = {
         "APIKey": AIS_KEY,
         "BoundingBoxes": [
-            [[27.50, -93.00], [30.60, -88.00]],
-            [[25.40, -80.40], [26.00, -79.90]]
-        ]
+            [[27.00, -93.50], [30.70, -87.50]],
+            [[25.00, -80.50], [26.20, -79.70]]
+        ],
+        "FilterMessageTypes": ["PositionReport", "ShipStaticData"]
     }
     allowed_types = set(range(60, 90)) | {31, 32, 52}
     static_info = {}
     positions = {}
 
     try:
-        async with websockets.connect(f"wss:{DBL}stream.aisstream.io{SLASH}v0{SLASH}stream", open_timeout=15) as ws:
+        async with websockets.connect(f"wss:{DBL}stream.aisstream.io{SLASH}v0{SLASH}stream", open_timeout=20) as ws:
             await ws.send(json.dumps(sub_msg))
             end_time = asyncio.get_event_loop().time() + 90
             while asyncio.get_event_loop().time() < end_time:
@@ -201,7 +203,7 @@ async def get_live_ships():
 
                     lat = meta.get("latitude") or body.get("Latitude")
                     lon = meta.get("longitude") or body.get("Longitude")
-                    if lat and lon:
+                    if lat is not None and lon is not None:
                         positions[mmsi] = {
                             "mmsi": mmsi,
                             "name": (meta.get("ShipName") or f"VESSEL-{mmsi}").strip(),
@@ -215,6 +217,7 @@ async def get_live_ships():
     except Exception as e:
         print(f"AIS sweep error: {e}")
 
+    print(f"AIS raw ships captured: {len(positions)}")
     for mmsi, v in positions.items():
         st = static_info.get(mmsi, {})
         stype = st.get("ship_type")
@@ -242,8 +245,7 @@ async def get_live_ships():
             vessels_by_port["PORT_NOLA"].append(v)
 
     return vessels_by_port
-
-
+    
 def compute_corridor_congestion_index(carrollton_stage, btr_cfs, marine_alerts, faa_status, ship_count):
     river_pts = 15.0 if carrollton_stage is None else (40.0 if carrollton_stage < 3.5 else (25.0 if carrollton_stage < 5.0 else (30.0 if carrollton_stage >= 15.0 else 10.0)))
     flow_pts = 8.0 if btr_cfs is None else (20.0 if btr_cfs >= 1000000 else (12.0 if btr_cfs >= 700000 else 5.0))
