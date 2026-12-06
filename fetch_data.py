@@ -98,23 +98,31 @@ def get_noaa_sw_pass_tide():
 
 def get_usgs_river_discharge():
     url = f"https:{DBL}waterservices.usgs.gov{SLASH}nwis{SLASH}iv{SLASH}"
-    params = {"format": "json", "sites": "07374000,07374525", "parameterCd": "00060", "siteStatus": "all"}
+    params = {"format": "json", "sites": "07374000,07374525", "parameterCd": "00060,00065", "siteStatus": "all"}
     discharge = {}
     try:
         r = requests.get(url, params=params, timeout=12).json()
         for ts in r.get("value", {}).get("timeSeries", []):
-            site_code = ts.get("sourceInfo", {}).get("siteCode", [{}]).get("value")
-            vals = ts.get("values", [{}]).get("value", [])
+            site_code = ts.get("sourceInfo", {}).get("siteCode", [{}])[0].get("value")
+            pcode = ts.get("variable", {}).get("variableCode", [{}])[0].get("value")
+            vals = ts.get("values", [{}])[0].get("value", [])
             if site_code and vals:
                 latest_val = vals[-1].get("value")
-                cfs = int(float(latest_val)) if latest_val not in (None, "-999999") else None
-                discharge[site_code] = {
-                    "site_id": site_code,
-                    "name": ts.get("sourceInfo", {}).get("siteName", site_code),
-                    "discharge_cfs": cfs,
-                    "tow_impact": "High-Current Tow Restriction (>1M cfs)" if (cfs and cfs >= 1000000) else "Normal Barge Tow Flow",
-                    "observed_at": vals[-1].get("dateTime")
-                }
+                if latest_val not in (None, "-999999"):
+                    entry = discharge.setdefault(site_code, {
+                        "site_id": site_code,
+                        "name": ts.get("sourceInfo", {}).get("siteName", site_code),
+                        "discharge_cfs": None,
+                        "gage_height_ft": None,
+                        "tow_impact": "Normal Barge Tow Flow",
+                        "observed_at": vals[-1].get("dateTime")
+                    })
+                    if pcode == "00060":
+                        cfs = int(float(latest_val))
+                        entry["discharge_cfs"] = cfs
+                        entry["tow_impact"] = "High-Current Tow Restriction (>1M cfs)" if cfs >= 1000000 else "Normal Barge Tow Flow"
+                    elif pcode == "00065":
+                        entry["gage_height_ft"] = round(float(latest_val), 2)
     except Exception as e:
         print(f"USGS river discharge error: {e}")
     return discharge
