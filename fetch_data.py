@@ -159,36 +159,6 @@ def get_faa_delays():
             delays[code] = "Normal Operations"
     return delays
 
-def get_live_aircraft(lat, lon, dist_nm=45):
-    """Fetches live ADS-B aircraft from adsb.lol (with airplanes.live backup) for GitHub storage."""
-    urls = [
-        f"https:{DBL}api.adsb.lol{SLASH}v2{SLASH}lat{SLASH}{lat}{SLASH}lon{SLASH}{lon}{SLASH}dist{SLASH}{dist_nm}",
-        f"https:{DBL}api.airplanes.live{SLASH}v2{SLASH}point{SLASH}{lat}{SLASH}{lon}{SLASH}{dist_nm}"
-    ]
-    for url in urls:
-        try:
-            r = requests.get(url, headers={"Accept": "application/json"}, timeout=10)
-            if r.status_code == 200:
-                ac_list = r.json().get("ac", [])
-                cleaned = []
-                for a in ac_list:
-                    if a.get("lat") is not None and a.get("lon") is not None:
-                        cleaned.append({
-                            "hex": a.get("hex", ""),
-                            "callsign": (a.get("flight") or a.get("r") or a.get("hex") or "N/A").strip(),
-                            "type": a.get("t", "ACFT"),
-                            "lat": round(float(a["lat"]), 5),
-                            "lon": round(float(a["lon"]), 5),
-                            "alt_baro": a.get("alt_baro", 0),
-                            "gs": round(float(a.get("gs") or 0), 1),
-                            "track": round(float(a.get("track") or 0), 1)
-                        })
-                if cleaned:
-                    return cleaned
-        except Exception as e:
-            print(f"ADS-B fetch warning ({url}): {e}")
-    return []
-
 async def get_live_ships():
     """90-second AIS sweep filtered to commercial ships, tankers, cruise liners & tugs."""
     vessels_by_port = {"PORT_NOLA": [], "PORT_SOUTH_LA": [], "PORT_BTR": [], "PORT_MIA": []}
