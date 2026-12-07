@@ -6,6 +6,7 @@ import requests
 import websockets
 from supabase import create_client
 
+AISHUB_USER = os.environ.get("AISHUB_USERNAME", "").strip()
 FRED_KEY = os.environ.get("FRED_API_KEY", "").strip()
 AIS_KEY = os.environ.get("AISSTREAM_API_KEY", "").strip()
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
