@@ -168,6 +168,53 @@ def get_faa_delays():
             delays[code] = "Normal Operations"
     return delays
 
+def get_aishub_ships():
+    """Commercial-safe AISHub JSON query for Lower Mississippi Corridor + Miami."""
+    vessels_by_port = {"PORT_NOLA": [], "PORT_SOUTH_LA": [], "PORT_BTR": [], "PORT_MIA": []}
+    url = (
+        f"https:{DBL}data.aishub.net{SLASH}ws.php?username={AISHUB_USER}"
+        "&format=1&output=json&compress=0&latmin=25.0&latmax=30.7&lonmin=-93.5&lonmax=-79.7"
+    )
+    allowed_types = set(range(60, 90)) | {31, 32, 52}
+    try:
+        r = requests.get(url, timeout=15).json()
+        records = r[1] if isinstance(r, list) and len(r) > 1 else []
+        for item in records:
+            stype = item.get("TYPE")
+            if stype in {30, 36, 37}:
+                continue
+            if stype is not None and stype not in allowed_types:
+                continue
+            lat = float(item.get("LATITUDE", 0))
+            lon = float(item.get("LONGITUDE", 0))
+            if not lat or not lon:
+                continue
+            v = {
+                "mmsi": str(item.get("MMSI", "")),
+                "name": (item.get("NAME") or f"VESSEL-{item.get('MMSI')}").strip(),
+                "lat": round(lat, 5),
+                "lon": round(lon, 5),
+                "sog": round(float(item.get("SOG", 0)), 1),
+                "cog": round(float(item.get("COG", 0)), 1),
+                "category": (
+                    "Cruise/Passenger" if (stype and 60 <= stype <= 69)
+                    else "Tanker" if (stype and 80 <= stype <= 89)
+                    else "Tug/Tow" if stype in {31, 32, 52}
+                    else "Commercial Vessel"
+                )
+            }
+            if v["lat"] < 27.0:
+                vessels_by_port["PORT_MIA"].append(v)
+            elif v["lat"] >= 30.30:
+                vessels_by_port["PORT_BTR"].append(v)
+            elif v["lon"] <= -90.35:
+                vessels_by_port["PORT_SOUTH_LA"].append(v)
+            else:
+                vessels_by_port["PORT_NOLA"].append(v)
+    except Exception as e:
+        print(f"AISHub fetch error: {e}")
+    return vessels_by_port
+
 async def get_live_ships():
     """90-second AIS sweep filtered to commercial ships, tankers, cruise liners & tugs."""
     vessels_by_port = {"PORT_NOLA": [], "PORT_SOUTH_LA": [], "PORT_BTR": [], "PORT_MIA": []}
