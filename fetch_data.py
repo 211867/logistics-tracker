@@ -37,7 +37,7 @@ COMMODITY_SERIES = {
     "henry_hub_natgas_usd_mmbtu": ("DHHNGSP", "Henry Hub Natural Gas ($/MMBtu)"),
     "wti_crude_oil_usd_bbl": ("DCOILWTICO", "WTI Crude Oil ($/bbl)"),
     "mont_belvieu_propane_usd_gal": ("DPROPANEMBTX", "Mont Belvieu TX/LA Propane ($/gal)"),
-    "padd3_refinery_utilization_pct": ("WPULP33", "Gulf Coast (PADD 3) Refinery Utilization (%)"),
+    "padd3_refinery_utilization_pct": ("WPULEUS3", "Gulf Coast (PADD 3) Refinery Utilization (%)"),
     "deep_sea_freight_ppi": ("PCU483111483111", "U.S. Deep-Sea Freight Transportation PPI"),
     "us_grains_ppi": ("WPU012", "U.S. Grains Producer Price Index")
 }
