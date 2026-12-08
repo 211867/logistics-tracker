@@ -369,3 +369,10 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+hc_url = os.environ.get("HEALTHCHECK_URL", "").strip()
+if hc_url:
+    try:
+        requests.get(hc_url, timeout=8)
+    except Exception as e:
+        print(f"Healthcheck ping warning: {e}")
