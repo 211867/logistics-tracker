@@ -1,51 +1,51 @@
 {
-  "updated_at": "2026-12-18T01:45:40.283734+00:00",
+  "updated_at": "2026-12-18T02:37:44.178700+00:00",
   "macro": {
     "diesel_price_usd": 5.015,
-    "arcturus_congestion_index": 34.8
+    "arcturus_congestion_index": 33.2
   },
   "river_gauges": {
     "NORL1": {
       "gauge_id": "NORL1",
       "name": "Mississippi River at New Orleans",
-      "stage_ft": 4.23,
+      "stage_ft": 4.27,
       "flood_category": "no_flooding",
       "draft_status": "Optimal Deep-Draft Channel",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2026-12-18T00:00:00Z"
+      "observed_at": "2026-12-18T01:00:00Z"
     },
     "BTRL1": {
       "gauge_id": "BTRL1",
       "name": "Mississippi River at Baton Rouge",
-      "stage_ft": 16.93,
+      "stage_ft": 16.98,
       "flood_category": "no_flooding",
       "draft_status": "High-Water Current / Tow Restriction",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2026-12-18T00:00:00Z"
+      "observed_at": "2026-12-18T01:00:00Z"
     }
   },
   "sw_pass_tide": {
     "station_id": "8760922",
     "name": "Pilots Station East, SW Pass",
-    "water_level_ft_mllw": 1.44,
-    "observed_at_gmt": "2026-12-18 01:36"
+    "water_level_ft_mllw": 1.38,
+    "observed_at_gmt": "2026-12-18 02:24"
   },
   "usgs_river_discharge": {
     "07374000": {
       "site_id": "07374000",
       "name": "Mississippi River at Baton Rouge, LA",
-      "discharge_cfs": 442000,
-      "gage_height_ft": 17.2,
+      "discharge_cfs": 443000,
+      "gage_height_ft": 17.23,
       "tow_impact": "Normal Barge Tow Flow",
-      "observed_at": "2026-12-17T19:15:00.000-06:00"
+      "observed_at": "2026-12-17T20:15:00.000-06:00"
     },
     "07374525": {
       "site_id": "07374525",
       "name": "Mississippi River at Belle Chasse, LA",
-      "discharge_cfs": 441000,
-      "gage_height_ft": 8.88,
+      "discharge_cfs": 439000,
+      "gage_height_ft": 8.89,
       "tow_impact": "Normal Barge Tow Flow",
-      "observed_at": "2026-12-17T18:30:00.000-06:00"
+      "observed_at": "2026-12-17T19:30:00.000-06:00"
     }
   },
   "marine_river_alerts": [],
@@ -93,605 +93,687 @@
   },
   "hubs": [
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
       "region": "Gulf Coast",
       "status": "Optimal Deep-Draft Channel",
       "primary_metric": 0,
-      "secondary_metric": 42,
+      "secondary_metric": 43,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 4.23,
+          "stage_ft": 4.27,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-18T00:00:00Z"
+          "observed_at": "2026-12-18T01:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.44,
-          "observed_at_gmt": "2026-12-18 01:36"
+          "water_level_ft_mllw": 1.38,
+          "observed_at_gmt": "2026-12-18 02:24"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
       "region": "Lower Mississippi",
       "status": "High-Water Current / Tow Restriction",
-      "primary_metric": 0,
-      "secondary_metric": 169,
+      "primary_metric": 1,
+      "secondary_metric": 170,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
-        "vessels": [],
+        "vessels": [
+          {
+            "mmsi": "367081860",
+            "name": "AUSTIN GOLDING",
+            "lat": 30.30106,
+            "lon": -87.6237,
+            "sog": 5.2,
+            "cog": 62.1,
+            "category": "Commercial Vessel"
+          }
+        ],
         "river_gauge": {
           "gauge_id": "BTRL1",
           "name": "Mississippi River at Baton Rouge",
-          "stage_ft": 16.93,
+          "stage_ft": 16.98,
           "flood_category": "no_flooding",
           "draft_status": "High-Water Current / Tow Restriction",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-18T00:00:00Z"
+          "observed_at": "2026-12-18T01:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.44,
-          "observed_at_gmt": "2026-12-18 01:36"
+          "water_level_ft_mllw": 1.38,
+          "observed_at_gmt": "2026-12-18 02:24"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
       "region": "Lower Mississippi",
       "status": "Optimal Deep-Draft Channel",
-      "primary_metric": 12,
-      "secondary_metric": 42,
+      "primary_metric": 7,
+      "secondary_metric": 43,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
         "vessels": [
           {
-            "mmsi": "368286750",
-            "name": "RESOLUTION",
-            "lat": 29.80298,
-            "lon": -93.34555,
+            "mmsi": "368209860",
+            "name": "JACK",
+            "lat": 29.77655,
+            "lon": -93.34764,
             "sog": 0.0,
-            "cog": 164.8,
+            "cog": 28.2,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "368305620",
-            "name": "GENERAL ARNOLD",
-            "lat": 29.78273,
-            "lon": -93.34078,
-            "sog": 0.2,
-            "cog": 178.2,
+            "mmsi": "368385960",
+            "name": "SHILOH AMON",
+            "lat": 29.78575,
+            "lon": -93.3473,
+            "sog": 0.0,
+            "cog": 179.4,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "367627770",
-            "name": "PINE",
-            "lat": 30.05937,
-            "lon": -93.45439,
+            "mmsi": "368323750",
+            "name": "MISS ELLE",
+            "lat": 29.78783,
+            "lon": -93.34726,
+            "sog": 0.0,
+            "cog": 311.4,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "368209880",
+            "name": "MORGAN",
+            "lat": 29.77628,
+            "lon": -93.34793,
+            "sog": 0.0,
+            "cog": 275.2,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "368373790",
+            "name": "IVY STEINER",
+            "lat": 29.82368,
+            "lon": -93.34867,
             "sog": 4.5,
-            "cog": 89.0,
+            "cog": 187.5,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "367751160",
-            "name": "CHARLIE C",
-            "lat": 29.78084,
-            "lon": -92.19152,
-            "sog": 3.7,
-            "cog": 287.8,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "367456430",
-            "name": "CAPT.WEBSTER",
-            "lat": 29.78342,
-            "lon": -93.33176,
+            "mmsi": "368134150",
+            "name": "RHONDA E",
+            "lat": 29.78663,
+            "lon": -93.32599,
             "sog": 0.0,
-            "cog": 300.4,
+            "cog": 25.6,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "367007770",
-            "name": "LADY JOSIE",
-            "lat": 29.79677,
-            "lon": -93.32742,
-            "sog": 0.0,
-            "cog": 268.8,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "368085790",
-            "name": "BELL",
-            "lat": 30.05944,
-            "lon": -93.43397,
-            "sog": 5.9,
-            "cog": 90.6,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "368442380",
-            "name": "JEANNE CROCHET",
-            "lat": 29.78478,
-            "lon": -93.34166,
-            "sog": 0.0,
-            "cog": 217.7,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "368481030",
-            "name": "HOLLY BEACH",
-            "lat": 29.80388,
-            "lon": -93.34923,
-            "sog": 0.0,
-            "cog": 260.4,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "368036150",
-            "name": "VICTORIA",
-            "lat": 29.78632,
-            "lon": -93.34222,
-            "sog": 0.0,
-            "cog": 360.0,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "636023598",
-            "name": "CAPE AVANTI",
-            "lat": 29.5449,
-            "lon": -93.24834,
-            "sog": 10.0,
-            "cog": 321.6,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "367712790",
-            "name": "JESUS SAVES",
-            "lat": 29.77934,
-            "lon": -92.18287,
-            "sog": 0.0,
-            "cog": 242.8,
+            "mmsi": "367725060",
+            "name": "AMERICAN LIFE",
+            "lat": 30.0594,
+            "lon": -93.42751,
+            "sog": 4.4,
+            "cog": 82.8,
             "category": "Commercial Vessel"
           }
         ],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 4.23,
+          "stage_ft": 4.27,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-18T00:00:00Z"
+          "observed_at": "2026-12-18T01:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.44,
-          "observed_at_gmt": "2026-12-18 01:36"
+          "water_level_ft_mllw": 1.38,
+          "observed_at_gmt": "2026-12-18 02:24"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
       "region": "Southeast",
       "status": "Optimal Deep-Draft Channel",
-      "primary_metric": 40,
-      "secondary_metric": 42,
+      "primary_metric": 53,
+      "secondary_metric": 43,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
         "vessels": [
           {
-            "mmsi": "367015090",
-            "name": "PILOT NO5",
-            "lat": 26.09344,
-            "lon": -80.10266,
-            "sog": 9.5,
-            "cog": 82.4,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "339000345",
-            "name": "GO!",
-            "lat": 26.08977,
-            "lon": -80.17568,
+            "mmsi": "538071479",
+            "name": "PERSISTENCE",
+            "lat": 25.76848,
+            "lon": -80.13939,
             "sog": 0.0,
-            "cog": 300.5,
+            "cog": 360.0,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "367180940",
-            "name": "USHER",
-            "lat": 25.82349,
-            "lon": -80.12387,
-            "sog": 0.0,
-            "cog": 339.4,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "339000061",
-            "name": "ARTHUR'S WAY",
-            "lat": 26.09795,
-            "lon": -80.16764,
-            "sog": 0.0,
-            "cog": 241.9,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "319179400",
-            "name": "E IV",
-            "lat": 26.0977,
-            "lon": -80.16363,
-            "sog": 0.0,
-            "cog": 176.0,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "367309120",
-            "name": "MEDITERRANEAN DAWN",
-            "lat": 25.58068,
-            "lon": -80.04129,
-            "sog": 2.2,
-            "cog": 172.6,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "319244900",
-            "name": "RETRIEVER",
-            "lat": 25.72577,
-            "lon": -80.23153,
-            "sog": 0.1,
-            "cog": 304.5,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "367571070",
-            "name": "LADY SUE CAROLYN",
-            "lat": 26.12177,
-            "lon": -80.10773,
-            "sog": 0.0,
-            "cog": 263.0,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "269101410",
-            "name": "CORMAR",
-            "lat": 26.11278,
-            "lon": -80.10866,
-            "sog": 0.1,
-            "cog": 71.2,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "209513000",
-            "name": "JAUME II",
-            "lat": 26.11936,
-            "lon": -79.98597,
-            "sog": 25.4,
-            "cog": 245.2,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "368373020",
-            "name": "MSRC STEADFAST",
-            "lat": 25.77899,
-            "lon": -80.18615,
-            "sog": 0.0,
-            "cog": 181.7,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "319354800",
-            "name": "CYNTHIA",
-            "lat": 26.1119,
-            "lon": -80.10844,
-            "sog": 0.0,
-            "cog": 358.2,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "538070454",
-            "name": "BESS TIMES",
-            "lat": 25.79589,
-            "lon": -80.14649,
-            "sog": 0.0,
-            "cog": 199.1,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "352898806",
-            "name": "BAHAMAS PEARL",
-            "lat": 25.80063,
-            "lon": -80.25089,
+            "mmsi": "304304000",
+            "name": "REGULA",
+            "lat": 26.07426,
+            "lon": -80.12261,
             "sog": 0.0,
             "cog": 0.0,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "338442708",
-            "name": "ENCOURAGER",
-            "lat": 25.72223,
-            "lon": -80.23055,
-            "sog": 0.0,
-            "cog": 360.0,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "368058040",
-            "name": "CALDWELL",
-            "lat": 25.77847,
-            "lon": -80.17337,
-            "sog": 0.0,
-            "cog": 246.8,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "368091590",
-            "name": "EAGLE II",
-            "lat": 25.76441,
-            "lon": -80.14531,
-            "sog": 0.0,
-            "cog": 360.0,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "369494126",
-            "name": "CG33126",
-            "lat": 26.08946,
-            "lon": -80.11295,
-            "sog": 0.0,
-            "cog": 345.3,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "366962000",
-            "name": "MARINER",
-            "lat": 26.11054,
-            "lon": -79.97541,
-            "sog": 1.2,
-            "cog": 81.5,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "319378400",
-            "name": "BREAKTROUGH 1",
-            "lat": 25.79845,
-            "lon": -80.14201,
-            "sog": 0.2,
-            "cog": 360.0,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "577594000",
-            "name": "NEWTON W.",
-            "lat": 26.13633,
-            "lon": -79.98846,
-            "sog": 7.0,
-            "cog": 50.1,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "366898520",
-            "name": "INGOT 106",
-            "lat": 25.31293,
-            "lon": -80.28027,
-            "sog": 0.0,
-            "cog": 121.6,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "275542000",
-            "name": "INDIGO",
-            "lat": 25.18079,
-            "lon": -80.103,
+            "mmsi": "212850000",
+            "name": "CARIBBEAN STAR",
+            "lat": 26.14991,
+            "lon": -79.84532,
             "sog": 0.0,
             "cog": 0.0,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "368104320",
-            "name": "INTUITION",
-            "lat": 25.31202,
-            "lon": -80.2809,
-            "sog": 0.2,
-            "cog": 33.8,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "352006187",
-            "name": "HMM NARU",
-            "lat": 26.07457,
-            "lon": -80.12216,
+            "mmsi": "367020910",
+            "name": "FG WALTON SMITH",
+            "lat": 25.73136,
+            "lon": -80.16214,
             "sog": 0.0,
-            "cog": 0.0,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "378111952",
-            "name": "CREATIVE EDGE",
-            "lat": 26.09344,
-            "lon": -80.17148,
-            "sog": 0.1,
-            "cog": 288.2,
-            "category": "Commercial Vessel"
-          },
-          {
-            "mmsi": "366872810",
-            "name": "BISCAYNE LADY",
-            "lat": 25.77935,
-            "lon": -80.18383,
-            "sog": 0.0,
-            "cog": 360.0,
+            "cog": 219.0,
             "category": "Commercial Vessel"
           },
           {
             "mmsi": "319321400",
             "name": "THE WOLF",
             "lat": 26.09865,
-            "lon": -80.16358,
+            "lon": -80.16357,
             "sog": 0.0,
             "cog": 55.4,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "319305600",
+            "name": "PANGEA",
+            "lat": 25.78595,
+            "lon": -80.18007,
+            "sog": 0.0,
+            "cog": 26.4,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "671605100",
+            "name": "TINTO",
+            "lat": 25.7949,
+            "lon": -80.24374,
+            "sog": 0.0,
+            "cog": 242.3,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "368484290",
+            "name": "GO SEARCHER",
+            "lat": 26.09252,
+            "lon": -80.11152,
+            "sog": 0.1,
+            "cog": 5.7,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "368117510",
+            "name": "PELICAN II",
+            "lat": 25.76503,
+            "lon": -80.14097,
+            "sog": 7.6,
+            "cog": 120.5,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "319121100",
+            "name": "ENDLESS SUMMER",
+            "lat": 26.13865,
+            "lon": -80.10885,
+            "sog": 0.0,
+            "cog": 187.4,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "319073200",
+            "name": "EMINA",
+            "lat": 26.09869,
+            "lon": -80.1663,
+            "sog": 0.0,
+            "cog": 354.9,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "538070201",
+            "name": "4 ROSES",
+            "lat": 26.06182,
+            "lon": -80.13357,
+            "sog": 0.0,
+            "cog": 119.3,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "367455580",
+            "name": "SEABULK PRIDE",
+            "lat": 26.0929,
+            "lon": -80.12187,
+            "sog": 0.0,
+            "cog": 270.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "352306000",
+            "name": "CARIB WARRIOR",
+            "lat": 26.0657,
+            "lon": -80.11532,
+            "sog": 0.0,
+            "cog": 251.7,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "319002200",
+            "name": "REEF CHIEF",
+            "lat": 26.10256,
+            "lon": -80.12447,
+            "sog": 0.0,
+            "cog": 97.2,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "352001122",
+            "name": "MINCHAH PRIORITY",
+            "lat": 26.07492,
+            "lon": -80.11991,
+            "sog": 0.0,
+            "cog": 32.7,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "367458840",
+            "name": "OSPREY",
+            "lat": 25.76441,
+            "lon": -80.14477,
+            "sog": 0.0,
+            "cog": 0.0,
+            "category": "Cruise/Passenger"
+          },
+          {
+            "mmsi": "368006080",
+            "name": "MY WAY",
+            "lat": 26.09567,
+            "lon": -80.16653,
+            "sog": 0.0,
+            "cog": 295.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "338088828",
+            "name": "CAMELOT",
+            "lat": 26.14459,
+            "lon": -80.10975,
+            "sog": 0.0,
+            "cog": 302.3,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "367315540",
+            "name": "FLAMINGO",
+            "lat": 25.76436,
+            "lon": -80.14584,
+            "sog": 0.0,
+            "cog": 360.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "636024823",
+            "name": "SEABOARD VERDE",
+            "lat": 25.76734,
+            "lon": -80.1634,
+            "sog": 0.0,
+            "cog": 338.7,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "368289660",
+            "name": "CHOP CHOP",
+            "lat": 25.72949,
+            "lon": -80.23168,
+            "sog": 0.0,
+            "cog": 123.7,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "538012044",
+            "name": "AZAMARA QUEST",
+            "lat": 25.69067,
+            "lon": -80.00359,
+            "sog": 0.0,
+            "cog": 0.0,
+            "category": "Cruise/Passenger"
+          },
+          {
+            "mmsi": "319193000",
+            "name": "MY TRENDING",
+            "lat": 26.09841,
+            "lon": -80.16214,
+            "sog": 0.0,
+            "cog": 267.9,
             "category": "Commercial Vessel"
           },
           {
             "mmsi": "319048200",
             "name": "LADY B",
             "lat": 26.1287,
-            "lon": -80.11517,
+            "lon": -80.11515,
             "sog": 0.0,
-            "cog": 220.8,
+            "cog": 238.1,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "352306000",
-            "name": "CARIB WARRIOR",
-            "lat": 26.06571,
-            "lon": -80.11536,
+            "mmsi": "369564000",
+            "name": "APOLLO",
+            "lat": 25.77322,
+            "lon": -80.17565,
             "sog": 0.0,
-            "cog": 242.6,
+            "cog": 299.4,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "366116000",
-            "name": "LEGACY",
-            "lat": 26.09864,
-            "lon": -80.16611,
+            "mmsi": "319337700",
+            "name": "GRAYCLIFFS",
+            "lat": 26.10242,
+            "lon": -80.11838,
             "sog": 0.0,
-            "cog": 221.4,
+            "cog": 134.0,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "319002200",
-            "name": "REEF CHIEF",
-            "lat": 26.10255,
-            "lon": -80.12446,
+            "mmsi": "367571070",
+            "name": "LADY SUE CAROLYN",
+            "lat": 26.12176,
+            "lon": -80.10774,
             "sog": 0.0,
-            "cog": 97.2,
+            "cog": 260.6,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "367653620",
-            "name": "PAYTON GRACE MORAN",
-            "lat": 25.7733,
-            "lon": -80.17597,
+            "mmsi": "367643790",
+            "name": "TATE MCALLISTER",
+            "lat": 26.0822,
+            "lon": -80.11627,
             "sog": 0.0,
-            "cog": 179.8,
+            "cog": 218.4,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "563471000",
-            "name": "CLEMENS SCHULTE",
-            "lat": 25.76628,
-            "lon": -80.15656,
+            "mmsi": "368179250",
+            "name": "SEAHAWK",
+            "lat": 25.76413,
+            "lon": -80.14435,
             "sog": 0.0,
-            "cog": 195.9,
+            "cog": 360.0,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "319844000",
-            "name": "PATIENCE",
-            "lat": 25.78629,
-            "lon": -80.17968,
+            "mmsi": "319098900",
+            "name": "MY-IMAGINE...",
+            "lat": 26.11188,
+            "lon": -80.10889,
             "sog": 0.0,
-            "cog": 277.4,
+            "cog": 297.6,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "366273000",
+            "name": "SEAKAY SKY",
+            "lat": 26.09114,
+            "lon": -80.1231,
+            "sog": 0.0,
+            "cog": 0.0,
+            "category": "Tanker"
+          },
+          {
+            "mmsi": "367138490",
+            "name": "ANNA M",
+            "lat": 26.08101,
+            "lon": -80.11582,
+            "sog": 0.0,
+            "cog": 269.9,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "366893680",
+            "name": "WANDERBIRD",
+            "lat": 26.11702,
+            "lon": -80.13849,
+            "sog": 0.1,
+            "cog": 360.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "352006187",
+            "name": "HMM NARU",
+            "lat": 26.07459,
+            "lon": -80.12215,
+            "sog": 0.0,
+            "cog": 269.4,
             "category": "Commercial Vessel"
           },
           {
             "mmsi": "339000053",
             "name": "WRECKLESS",
-            "lat": 26.11229,
-            "lon": -80.11998,
+            "lat": 26.1123,
+            "lon": -80.11995,
             "sog": 0.0,
             "cog": 300.8,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "319364900",
-            "name": "MY IDEA",
-            "lat": 25.73101,
-            "lon": -80.23193,
+            "mmsi": "239911000",
+            "name": "ADVENTURER",
+            "lat": 26.09731,
+            "lon": -80.16396,
             "sog": 0.0,
-            "cog": 313.3,
+            "cog": 227.3,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "741035000",
-            "name": "DUCHESS",
-            "lat": 26.09144,
-            "lon": -80.17442,
+            "mmsi": "538071541",
+            "name": "MISS ANNA",
+            "lat": 26.08839,
+            "lon": -80.18189,
             "sog": 0.0,
-            "cog": 351.1,
+            "cog": 271.9,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "319072000",
-            "name": "ANJILIS",
-            "lat": 26.0966,
-            "lon": -80.17021,
+            "mmsi": "339571000",
+            "name": "SHEPSL XII",
+            "lat": 26.10267,
+            "lon": -80.11829,
             "sog": 0.0,
-            "cog": 336.2,
+            "cog": 279.4,
             "category": "Commercial Vessel"
           },
           {
-            "mmsi": "319662000",
-            "name": "AMBITION",
-            "lat": 25.77749,
-            "lon": -79.99532,
-            "sog": 7.8,
-            "cog": 166.8,
+            "mmsi": "366708180",
+            "name": "GALLANT LADY",
+            "lat": 26.11333,
+            "lon": -80.1086,
+            "sog": 0.0,
+            "cog": 86.3,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "339371000",
+            "name": "TRUE LOVE",
+            "lat": 26.06023,
+            "lon": -80.13369,
+            "sog": 0.0,
+            "cog": 6.1,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "710014920",
+            "name": "CANCALE",
+            "lat": 26.09027,
+            "lon": -80.17435,
+            "sog": 0.0,
+            "cog": 360.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "319341800",
+            "name": "SHINE",
+            "lat": 26.1208,
+            "lon": -80.10828,
+            "sog": 0.0,
+            "cog": 360.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "232054232",
+            "name": "ALVIA",
+            "lat": 25.78497,
+            "lon": -80.17977,
+            "sog": 0.0,
+            "cog": 199.7,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "256033000",
+            "name": "CMA CGM LITANI",
+            "lat": 25.76598,
+            "lon": -80.1524,
+            "sog": 0.0,
+            "cog": 0.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "368372940",
+            "name": "SOLONIAN",
+            "lat": 26.1394,
+            "lon": -80.10921,
+            "sog": 0.0,
+            "cog": 228.9,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "368490920",
+            "name": "SARA",
+            "lat": 25.78744,
+            "lon": -80.22987,
+            "sog": 0.0,
+            "cog": 0.0,
+            "category": "Tug/Tow"
+          },
+          {
+            "mmsi": "368127980",
+            "name": "EILEEN MCALLISTER",
+            "lat": 26.09142,
+            "lon": -80.11999,
+            "sog": 0.0,
+            "cog": 353.2,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "319145400",
+            "name": "M/Y FREEDOM",
+            "lat": 25.78457,
+            "lon": -80.17883,
+            "sog": 0.0,
+            "cog": 0.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "319006200",
+            "name": "EMPRESS",
+            "lat": 26.11199,
+            "lon": -80.10814,
+            "sog": 0.0,
+            "cog": 23.2,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "366872110",
+            "name": "HERON",
+            "lat": 25.76435,
+            "lon": -80.14637,
+            "sog": 0.0,
+            "cog": 360.0,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "636025532",
+            "name": "COFFEE",
+            "lat": 26.0729,
+            "lon": -80.12218,
+            "sog": 0.0,
+            "cog": 8.2,
+            "category": "Commercial Vessel"
+          },
+          {
+            "mmsi": "369187000",
+            "name": "BELLA VITA",
+            "lat": 26.08612,
+            "lon": -80.1855,
+            "sog": 0.0,
+            "cog": 161.5,
             "category": "Commercial Vessel"
           }
         ],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 4.23,
+          "stage_ft": 4.27,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-18T00:00:00Z"
+          "observed_at": "2026-12-18T01:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.44,
-          "observed_at_gmt": "2026-12-18 01:36"
+          "water_level_ft_mllw": 1.38,
+          "observed_at_gmt": "2026-12-18 02:24"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
@@ -701,14 +783,14 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KMSY"
       }
     },
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "BTR",
       "hub_name": "Baton Rouge Metropolitan Airport",
       "hub_type": "airport",
@@ -718,14 +800,14 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KBTR"
       }
     },
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -735,68 +817,68 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KSDF"
       }
     },
     {
-      "recorded_at": "2026-12-18T01:45:40.283734+00:00",
+      "recorded_at": "2026-12-18T02:37:44.178700+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Corridor Intelligence",
       "hub_type": "corridor_index",
       "region": "Lower Mississippi",
       "status": "Optimal Deep-Draft Channel",
-      "primary_metric": 35,
-      "secondary_metric": 12,
-      "weather_summary": "Carrollton Stage: 4.23 ft | Baton Rouge Stage: 16.93 ft",
+      "primary_metric": 33,
+      "secondary_metric": 8,
+      "weather_summary": "Carrollton Stage: 4.27 ft | Baton Rouge Stage: 16.98 ft",
       "diesel_price_usd": 5.015,
-      "freight_index": 34.8,
+      "freight_index": 33.2,
       "raw_payload": {
-        "arcturus_congestion_index": 34.8,
+        "arcturus_congestion_index": 33.2,
         "river_gauges": {
           "NORL1": {
             "gauge_id": "NORL1",
             "name": "Mississippi River at New Orleans",
-            "stage_ft": 4.23,
+            "stage_ft": 4.27,
             "flood_category": "no_flooding",
             "draft_status": "Optimal Deep-Draft Channel",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2026-12-18T00:00:00Z"
+            "observed_at": "2026-12-18T01:00:00Z"
           },
           "BTRL1": {
             "gauge_id": "BTRL1",
             "name": "Mississippi River at Baton Rouge",
-            "stage_ft": 16.93,
+            "stage_ft": 16.98,
             "flood_category": "no_flooding",
             "draft_status": "High-Water Current / Tow Restriction",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2026-12-18T00:00:00Z"
+            "observed_at": "2026-12-18T01:00:00Z"
           }
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.44,
-          "observed_at_gmt": "2026-12-18 01:36"
+          "water_level_ft_mllw": 1.38,
+          "observed_at_gmt": "2026-12-18 02:24"
         },
         "usgs_river_discharge": {
           "07374000": {
             "site_id": "07374000",
             "name": "Mississippi River at Baton Rouge, LA",
-            "discharge_cfs": 442000,
-            "gage_height_ft": 17.2,
+            "discharge_cfs": 443000,
+            "gage_height_ft": 17.23,
             "tow_impact": "Normal Barge Tow Flow",
-            "observed_at": "2026-12-17T19:15:00.000-06:00"
+            "observed_at": "2026-12-17T20:15:00.000-06:00"
           },
           "07374525": {
             "site_id": "07374525",
             "name": "Mississippi River at Belle Chasse, LA",
-            "discharge_cfs": 441000,
-            "gage_height_ft": 8.88,
+            "discharge_cfs": 439000,
+            "gage_height_ft": 8.89,
             "tow_impact": "Normal Barge Tow Flow",
-            "observed_at": "2026-12-17T18:30:00.000-06:00"
+            "observed_at": "2026-12-17T19:30:00.000-06:00"
           }
         },
         "marine_river_alerts": [],
