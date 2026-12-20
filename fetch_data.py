@@ -312,6 +312,62 @@ def compute_corridor_congestion_index(carrollton_stage, btr_cfs, marine_alerts, 
     air_pts = (3.0 if "Delay" in faa_status.get("MSY", "") else 0.0) + (2.0 if "Delay" in faa_status.get("BTR", "") else 0.0)
     return round(min(100.0, river_pts + flow_pts + ship_pts + alert_pts + air_pts), 1)
 
+def get_noaa_river_forecast():
+    """Official NOAA NWPS 5-day predicted river stage & safe draft trajectory for NORL1 & BTRL1."""
+    forecasts = {}
+    gauges = {
+        "NORL1": {"name": "Carrollton (New Orleans)", "offset_ft": 43.5},
+        "BTRL1": {"name": "Baton Rouge", "offset_ft": 35.0},
+    }
+    for lid, meta in gauges.items():
+        url = f"https:{DBL}api.water.noaa.gov{SLASH}nwps{SLASH}v1{SLASH}gauges{SLASH}{lid}{SLASH}stageflow"
+        try:
+            r = requests.get(url, timeout=12).json()
+            fc_points = r.get("forecast", {}).get("data", [])
+            daily_samples = []
+            seen_dates = set()
+            for pt in fc_points:
+                ts = pt.get("validTime", "")
+                val = pt.get("primary")
+                if ts and val is not None and val > -900:
+                    day_key = ts[:10]
+                    if day_key not in seen_dates and len(daily_samples) < 5:
+                        seen_dates.add(day_key)
+                        stage = round(float(val), 2)
+                        safe_draft = round(min(50.0, meta["offset_ft"] + stage), 1)
+                        daily_samples.append({
+                            "date": day_key,
+                            "predicted_stage_ft": stage,
+                            "predicted_safe_draft_ft": safe_draft,
+                        })
+            forecasts[lid] = {"name": meta["name"], "five_day": daily_samples}
+        except Exception as e:
+            print(f"NOAA forecast error ({lid}): {e}")
+    return forecasts
+
+
+def get_usace_lock_status():
+    """U.S. Army Corps of Engineers (USACE) real-time lock status for Lower Mississippi / GIWW locks."""
+    locks = []
+    # USACE RiverGages / Lock Performance Management public JSON endpoint (New Orleans District MVN)
+    url = f"https:{DBL}ndc.ops.usace.army.mil{SLASH}ords{SLASH}lpms{SLASH}lock_status_report?river_code=MI"
+    target_keywords = ("ALGIERS", "HARVEY", "INNER HARBOR", "PORT ALLEN", "BAYOU SORREL", "OLD RIVER")
+    try:
+        r = requests.get(url, timeout=12).json()
+        items = r.get("items", []) if isinstance(r, dict) else []
+        for item in items:
+            name = str(item.get("lock_name", "")).upper()
+            if any(k in name for k in target_keywords):
+                locks.append({
+                    "lock_name": item.get("lock_name"),
+                    "status": item.get("lock_status", "OPEN"),
+                    "avg_delay_hrs": item.get("avg_delay_hrs", 0),
+                    "vessels_waiting": item.get("vessels_waiting", 0),
+                })
+    except Exception as e:
+        print(f"USACE lock status warning: {e}")
+    return locks
+
 async def main():
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     commodities = {k: {"series_id": sid, "label": lbl, "value": get_fred_latest(sid)} for k, (sid, lbl) in COMMODITY_SERIES.items()}
