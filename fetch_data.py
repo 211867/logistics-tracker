@@ -40,8 +40,8 @@ COMMODITY_SERIES = {
     "padd3_refinery_utilization_pct": ("WPULEUS3", "Gulf Coast (PADD 3) Refinery Utilization (%)"),
     "deep_sea_freight_ppi": ("PCU483111483111", "U.S. Deep-Sea Freight Transportation PPI"),
     "us_grains_ppi": ("WPU012", "U.S. Grains Producer Price Index"),
-    "RAILFRTCARLOADSD11": "U.S. Rail Freight Carloads (Seasonally Adjusted)",
-    "RAILFRTINTERMODALD11": "U.S. Rail Freight Intermodal Traffic (Units)"
+    "rail_carloads": ("RAILFRTCARLOADSD11", "U.S. Rail Freight Carloads (SA)"),
+    "rail_intermodal": ("RAILFRTINTERMODALD11", "U.S. Rail Freight Intermodal (Units)"),
 }
 
 def get_fred_latest(series_id):
