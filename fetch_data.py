@@ -368,6 +368,31 @@ def get_usace_lock_status():
         print(f"USACE lock status warning: {e}")
     return locks
 
+def get_usda_mississippi_vessels():
+    """Official USDA FGIS individual ocean grain vessel loadings on the Mississippi River (Public Domain)."""
+    url = (
+        f"https:{DBL}agtransport.usda.gov{SLASH}resource{SLASH}sruw-w49i.json"
+        "?$where=port='MISSISSIPPI R.' AND type_carrier_text='SHIP'"
+        "&$order=cert_date DESC&$limit=25"
+    )
+    shipments = []
+    try:
+        r = requests.get(url, timeout=15).json()
+        if isinstance(r, list):
+            for row in r:
+                shipments.append({
+                    "vessel_name": (row.get("carrier_name") or "OCEAN VESSEL").strip(),
+                    "grain": (row.get("grain") or "").strip(),
+                    "grade": (row.get("grade") or "").strip(),
+                    "metric_tons": round(float(row.get("metric_ton") or 0), 1),
+                    "destination": (row.get("destination") or "").strip(),
+                    "cert_date": (row.get("cert_date") or row.get("date") or "")[:10],
+                    "port_region": "MISSISSIPPI R."
+                })
+    except Exception as e:
+        print(f"USDA FGIS vessel fetch warning: {e}")
+    return shipments
+
 async def main():
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     commodities = {k: {"series_id": sid, "label": lbl, "value": get_fred_latest(sid)} for k, (sid, lbl) in COMMODITY_SERIES.items()}
