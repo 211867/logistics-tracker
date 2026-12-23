@@ -1,89 +1,71 @@
 {
-  "updated_at": "2026-12-23T10:54:25.775678+00:00",
+  "updated_at": "2026-12-23T16:51:11.225347+00:00",
   "macro": {
     "diesel_price_usd": 4.786,
-    "arcturus_congestion_index": 30.0
+    "arcturus_congestion_index": 45.0
   },
   "river_gauges": {
     "NORL1": {
       "gauge_id": "NORL1",
       "name": "Mississippi River at New Orleans",
-      "stage_ft": 5.78,
+      "stage_ft": 4.93,
       "flood_category": "no_flooding",
       "draft_status": "Optimal Deep-Draft Channel",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2026-12-23T09:00:00Z"
+      "observed_at": "2026-12-23T15:00:00Z"
     },
     "BTRL1": {
       "gauge_id": "BTRL1",
       "name": "Mississippi River at Baton Rouge",
-      "stage_ft": 18.05,
+      "stage_ft": 18.13,
       "flood_category": "no_flooding",
       "draft_status": "High-Water Current / Tow Restriction",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2026-12-23T09:00:00Z"
+      "observed_at": "2026-12-23T15:00:00Z"
     }
   },
   "sw_pass_tide": {
     "station_id": "8760922",
     "name": "Pilots Station East, SW Pass",
-    "water_level_ft_mllw": 1.17,
-    "observed_at_gmt": "2026-12-23 10:48"
+    "water_level_ft_mllw": 1.89,
+    "observed_at_gmt": "2026-12-23 16:42"
   },
   "usgs_river_discharge": {
     "07374000": {
       "site_id": "07374000",
       "name": "Mississippi River at Baton Rouge, LA",
-      "discharge_cfs": 465000,
-      "gage_height_ft": 18.28,
+      "discharge_cfs": 467000,
+      "gage_height_ft": 18.36,
       "tow_impact": "Normal Barge Tow Flow",
-      "observed_at": "2026-12-23T04:15:00.000-06:00"
+      "observed_at": "2026-12-23T09:15:00.000-06:00"
     },
     "07374525": {
       "site_id": "07374525",
       "name": "Mississippi River at Belle Chasse, LA",
-      "discharge_cfs": 504000,
-      "gage_height_ft": 10.06,
+      "discharge_cfs": 482000,
+      "gage_height_ft": 9.25,
       "tow_impact": "Normal Barge Tow Flow",
-      "observed_at": "2026-12-23T04:30:00.000-06:00"
+      "observed_at": "2026-12-23T09:30:00.000-06:00"
     }
   },
   "marine_river_alerts": [
     {
       "event": "Severe Thunderstorm Warning",
       "severity": "Severe",
-      "area": "Natchitoches, LA; Sabine, LA",
-      "headline": "Severe Thunderstorm Warning issued December 23 at 4:54AM CST until December 23 at 5:45AM CST by NWS Shreveport LA"
+      "area": "Avoyelles, LA",
+      "headline": "Severe Thunderstorm Warning issued December 23 at 10:50AM CST until December 23 at 11:00AM CST by NWS Lake Charles LA"
     },
     {
-      "event": "Severe Thunderstorm Warning",
-      "severity": "Severe",
-      "area": "Sabine, LA; Sabine, TX",
-      "headline": "Severe Thunderstorm Warning issued December 23 at 4:47AM CST until December 23 at 5:00AM CST by NWS Shreveport LA"
-    },
-    {
-      "event": "Severe Thunderstorm Watch",
-      "severity": "Severe",
-      "area": "Caldwell, LA; De Soto, LA; Grant, LA; La Salle, LA; Natchitoches, LA; Red River, LA; Sabine, LA; Winn, LA; Angelina, TX;",
-      "headline": "Severe Thunderstorm Watch issued December 23 at 4:33AM CST until December 23 at 7:00AM CST by NWS Shreveport LA"
-    },
-    {
-      "event": "Severe Thunderstorm Watch",
-      "severity": "Severe",
-      "area": "Allen, LA; Beauregard, LA; Calcasieu, LA; Cameron, LA; Jefferson Davis, LA; Rapides, LA; Vernon, LA; Hardin, TX; Jasper,",
-      "headline": "Severe Thunderstorm Watch issued December 23 at 12:54AM CST until December 23 at 7:00AM CST by NWS Lake Charles LA"
+      "event": "Wind Advisory",
+      "severity": "Moderate",
+      "area": "Lower St. Bernard; Lower Plaquemines; Coastal Jefferson; Lower Lafourche; Lower Terrebonne",
+      "headline": "Wind Advisory issued December 23 at 9:41AM CST until December 23 at 3:00PM CST by NWS New Orleans LA"
     },
     {
       "event": "Wind Advisory",
       "severity": "Moderate",
       "area": "Miller; Lafayette; Caddo; Bossier; Webster; De Soto; Red River; Upshur; Marion; Smith; Gregg; Harrison; Cherokee; Rusk; ",
       "headline": "Wind Advisory issued December 23 at 12:47AM CST until December 23 at 6:00PM CST by NWS Shreveport LA"
-    },
-    {
-      "event": "Wind Advisory",
-      "severity": "Moderate",
-      "area": "Lower St. Bernard; Lower Plaquemines; Coastal Jefferson; Lower Lafourche; Lower Terrebonne",
-      "headline": "Wind Advisory issued December 22 at 11:47PM CST until December 23 at 3:00PM CST by NWS New Orleans LA"
     }
   ],
   "commodities": {
@@ -140,135 +122,135 @@
   },
   "hubs": [
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
       "region": "Gulf Coast",
       "status": "Optimal Deep-Draft Channel",
       "primary_metric": 0,
-      "secondary_metric": 58,
+      "secondary_metric": 49,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 5.78,
+          "stage_ft": 4.93,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-23T09:00:00Z"
+          "observed_at": "2026-12-23T15:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.17,
-          "observed_at_gmt": "2026-12-23 10:48"
+          "water_level_ft_mllw": 1.89,
+          "observed_at_gmt": "2026-12-23 16:42"
         },
-        "active_marine_alerts": 6
+        "active_marine_alerts": 3
       }
     },
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
       "region": "Lower Mississippi",
       "status": "High-Water Current / Tow Restriction",
       "primary_metric": 0,
-      "secondary_metric": 180,
+      "secondary_metric": 181,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "BTRL1",
           "name": "Mississippi River at Baton Rouge",
-          "stage_ft": 18.05,
+          "stage_ft": 18.13,
           "flood_category": "no_flooding",
           "draft_status": "High-Water Current / Tow Restriction",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-23T09:00:00Z"
+          "observed_at": "2026-12-23T15:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.17,
-          "observed_at_gmt": "2026-12-23 10:48"
+          "water_level_ft_mllw": 1.89,
+          "observed_at_gmt": "2026-12-23 16:42"
         },
-        "active_marine_alerts": 6
+        "active_marine_alerts": 3
       }
     },
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
       "region": "Lower Mississippi",
       "status": "Optimal Deep-Draft Channel",
       "primary_metric": 0,
-      "secondary_metric": 58,
+      "secondary_metric": 49,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 5.78,
+          "stage_ft": 4.93,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-23T09:00:00Z"
+          "observed_at": "2026-12-23T15:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.17,
-          "observed_at_gmt": "2026-12-23 10:48"
+          "water_level_ft_mllw": 1.89,
+          "observed_at_gmt": "2026-12-23 16:42"
         },
-        "active_marine_alerts": 6
+        "active_marine_alerts": 3
       }
     },
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
       "region": "Southeast",
       "status": "Optimal Deep-Draft Channel",
       "primary_metric": 0,
-      "secondary_metric": 58,
+      "secondary_metric": 49,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 5.78,
+          "stage_ft": 4.93,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-23T09:00:00Z"
+          "observed_at": "2026-12-23T15:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.17,
-          "observed_at_gmt": "2026-12-23 10:48"
+          "water_level_ft_mllw": 1.89,
+          "observed_at_gmt": "2026-12-23 16:42"
         },
-        "active_marine_alerts": 6
+        "active_marine_alerts": 3
       }
     },
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
@@ -278,14 +260,14 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KMSY"
       }
     },
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "BTR",
       "hub_name": "Baton Rouge Metropolitan Airport",
       "hub_type": "airport",
@@ -295,14 +277,14 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KBTR"
       }
     },
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -312,106 +294,88 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KSDF"
       }
     },
     {
-      "recorded_at": "2026-12-23T10:54:25.775678+00:00",
+      "recorded_at": "2026-12-23T16:51:11.225347+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Corridor Intelligence",
       "hub_type": "corridor_index",
       "region": "Lower Mississippi",
       "status": "Optimal Deep-Draft Channel",
-      "primary_metric": 30,
+      "primary_metric": 45,
       "secondary_metric": 0,
-      "weather_summary": "Carrollton Stage: 5.78 ft | Baton Rouge Stage: 18.05 ft",
+      "weather_summary": "Carrollton Stage: 4.93 ft | Baton Rouge Stage: 18.13 ft",
       "diesel_price_usd": 4.786,
-      "freight_index": 30.0,
+      "freight_index": 45.0,
       "raw_payload": {
-        "arcturus_congestion_index": 30.0,
+        "arcturus_congestion_index": 45.0,
         "river_gauges": {
           "NORL1": {
             "gauge_id": "NORL1",
             "name": "Mississippi River at New Orleans",
-            "stage_ft": 5.78,
+            "stage_ft": 4.93,
             "flood_category": "no_flooding",
             "draft_status": "Optimal Deep-Draft Channel",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2026-12-23T09:00:00Z"
+            "observed_at": "2026-12-23T15:00:00Z"
           },
           "BTRL1": {
             "gauge_id": "BTRL1",
             "name": "Mississippi River at Baton Rouge",
-            "stage_ft": 18.05,
+            "stage_ft": 18.13,
             "flood_category": "no_flooding",
             "draft_status": "High-Water Current / Tow Restriction",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2026-12-23T09:00:00Z"
+            "observed_at": "2026-12-23T15:00:00Z"
           }
         },
         "sw_pass_tide": {
           "station_id": "8760922",
           "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.17,
-          "observed_at_gmt": "2026-12-23 10:48"
+          "water_level_ft_mllw": 1.89,
+          "observed_at_gmt": "2026-12-23 16:42"
         },
         "usgs_river_discharge": {
           "07374000": {
             "site_id": "07374000",
             "name": "Mississippi River at Baton Rouge, LA",
-            "discharge_cfs": 465000,
-            "gage_height_ft": 18.28,
+            "discharge_cfs": 467000,
+            "gage_height_ft": 18.36,
             "tow_impact": "Normal Barge Tow Flow",
-            "observed_at": "2026-12-23T04:15:00.000-06:00"
+            "observed_at": "2026-12-23T09:15:00.000-06:00"
           },
           "07374525": {
             "site_id": "07374525",
             "name": "Mississippi River at Belle Chasse, LA",
-            "discharge_cfs": 504000,
-            "gage_height_ft": 10.06,
+            "discharge_cfs": 482000,
+            "gage_height_ft": 9.25,
             "tow_impact": "Normal Barge Tow Flow",
-            "observed_at": "2026-12-23T04:30:00.000-06:00"
+            "observed_at": "2026-12-23T09:30:00.000-06:00"
           }
         },
         "marine_river_alerts": [
           {
             "event": "Severe Thunderstorm Warning",
             "severity": "Severe",
-            "area": "Natchitoches, LA; Sabine, LA",
-            "headline": "Severe Thunderstorm Warning issued December 23 at 4:54AM CST until December 23 at 5:45AM CST by NWS Shreveport LA"
+            "area": "Avoyelles, LA",
+            "headline": "Severe Thunderstorm Warning issued December 23 at 10:50AM CST until December 23 at 11:00AM CST by NWS Lake Charles LA"
           },
           {
-            "event": "Severe Thunderstorm Warning",
-            "severity": "Severe",
-            "area": "Sabine, LA; Sabine, TX",
-            "headline": "Severe Thunderstorm Warning issued December 23 at 4:47AM CST until December 23 at 5:00AM CST by NWS Shreveport LA"
-          },
-          {
-            "event": "Severe Thunderstorm Watch",
-            "severity": "Severe",
-            "area": "Caldwell, LA; De Soto, LA; Grant, LA; La Salle, LA; Natchitoches, LA; Red River, LA; Sabine, LA; Winn, LA; Angelina, TX;",
-            "headline": "Severe Thunderstorm Watch issued December 23 at 4:33AM CST until December 23 at 7:00AM CST by NWS Shreveport LA"
-          },
-          {
-            "event": "Severe Thunderstorm Watch",
-            "severity": "Severe",
-            "area": "Allen, LA; Beauregard, LA; Calcasieu, LA; Cameron, LA; Jefferson Davis, LA; Rapides, LA; Vernon, LA; Hardin, TX; Jasper,",
-            "headline": "Severe Thunderstorm Watch issued December 23 at 12:54AM CST until December 23 at 7:00AM CST by NWS Lake Charles LA"
+            "event": "Wind Advisory",
+            "severity": "Moderate",
+            "area": "Lower St. Bernard; Lower Plaquemines; Coastal Jefferson; Lower Lafourche; Lower Terrebonne",
+            "headline": "Wind Advisory issued December 23 at 9:41AM CST until December 23 at 3:00PM CST by NWS New Orleans LA"
           },
           {
             "event": "Wind Advisory",
             "severity": "Moderate",
             "area": "Miller; Lafayette; Caddo; Bossier; Webster; De Soto; Red River; Upshur; Marion; Smith; Gregg; Harrison; Cherokee; Rusk; ",
             "headline": "Wind Advisory issued December 23 at 12:47AM CST until December 23 at 6:00PM CST by NWS Shreveport LA"
-          },
-          {
-            "event": "Wind Advisory",
-            "severity": "Moderate",
-            "area": "Lower St. Bernard; Lower Plaquemines; Coastal Jefferson; Lower Lafourche; Lower Terrebonne",
-            "headline": "Wind Advisory issued December 22 at 11:47PM CST until December 23 at 3:00PM CST by NWS New Orleans LA"
           }
         ],
         "commodities": {
