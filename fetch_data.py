@@ -446,8 +446,7 @@ async def main():
             "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "seaport", "region": cfg["region"],
             "status": draft_stat, "primary_metric": len(port_vessels), "secondary_metric": int(round((stage_val or 0) * 10)),
             "weather_summary": get_noaa_weather(cfg["lat"], cfg["lon"]), "diesel_price_usd": diesel, "freight_index": congestion_index,
-            "raw_payload": {"vessels": port_vessels, "river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)},
-            "freight_rail_bridge_alerts": get_nola_freight_rail_alerts()
+            "raw_payload": {"vessels": port_vessels, "river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
         })
 
     for code, cfg in AIRPORTS.items():
@@ -465,7 +464,7 @@ async def main():
         "primary_metric": int(round(congestion_index)), "secondary_metric": corridor_ships,
         "weather_summary": f"Carrollton Stage: {river_gauges['NORL1'].get('stage_ft')} ft | Baton Rouge Stage: {river_gauges['BTRL1'].get('stage_ft')} ft",
         "diesel_price_usd": diesel, "freight_index": congestion_index,
-        "raw_payload": {"arcturus_congestion_index": congestion_index, "river_gauges": river_gauges, "sw_pass_tide": sw_pass_tide, "usgs_river_discharge": usgs_discharge, "marine_river_alerts": marine_alerts, "commodities": commodities}
+        "raw_payload": {"arcturus_congestion_index": congestion_index, "river_gauges": river_gauges, "sw_pass_tide": sw_pass_tide, "usgs_river_discharge": usgs_discharge, "marine_river_alerts": marine_alerts, "commodities": commodities, "usda_grain_vessels": get_usda_mississippi_vessels(), "river_forecast_5d": get_noaa_river_forecast(), "usace_locks": get_usace_lock_status(), "freight_rail_bridge_alerts": get_nola_freight_rail_alerts()}
     })
 
     if SUPABASE_URL and SUPABASE_KEY:
