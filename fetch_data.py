@@ -393,6 +393,33 @@ def get_usda_mississippi_vessels():
         print(f"USDA FGIS vessel fetch warning: {e}")
     return shipments
 
+def get_nola_freight_rail_alerts():
+    """Live Louisiana DOTD / 511 Southern Louisiana movable bridge & rail-corridor drayage alerts (Public Domain)."""
+    url = f"https:{DBL}www.511la.org{SLASH}api{SLASH}v2{SLASH}get{SLASH}event"
+    alerts = []
+    keywords = ("RAIL", "TRAIN", "BRIDGE", "TCHOUPITOULAS", "PORT", "IHNC", "CANAL", "PETERS", "AIRLINE", "HUEY")
+    try:
+        r = requests.get(url, timeout=12).json()
+        items = r if isinstance(r, list) else r.get("events", [])
+        for ev in items:
+            desc = str(ev.get("Description") or ev.get("Headline") or "")
+            road = str(ev.get("RoadwayName") or "")
+            combined = f"{road} {desc}".upper()
+            lat = ev.get("Latitude")
+            lon = ev.get("Longitude")
+            in_corridor = (lat is not None and lon is not None and 29.7 <= float(lat) <= 30.6 and -91.4 <= float(lon) <= -89.7)
+            if in_corridor and any(k in combined for k in keywords):
+                alerts.append({
+                    "roadway": road or "Lower Miss Corridor",
+                    "headline": desc[:160],
+                    "event_type": ev.get("EventType") or "Corridor Alert",
+                    "lat": round(float(lat), 5),
+                    "lon": round(float(lon), 5),
+                })
+    except Exception as e:
+        print(f"511LA freight corridor alert warning: {e}")
+    return alerts[:15]
+
 async def main():
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     commodities = {k: {"series_id": sid, "label": lbl, "value": get_fred_latest(sid)} for k, (sid, lbl) in COMMODITY_SERIES.items()}
@@ -419,7 +446,8 @@ async def main():
             "recorded_at": now_iso, "hub_code": code, "hub_name": cfg["name"], "hub_type": "seaport", "region": cfg["region"],
             "status": draft_stat, "primary_metric": len(port_vessels), "secondary_metric": int(round((stage_val or 0) * 10)),
             "weather_summary": get_noaa_weather(cfg["lat"], cfg["lon"]), "diesel_price_usd": diesel, "freight_index": congestion_index,
-            "raw_payload": {"vessels": port_vessels, "river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)}
+            "raw_payload": {"vessels": port_vessels, "river_gauge": river_gauges[gauge_key], "sw_pass_tide": sw_pass_tide, "active_marine_alerts": len(marine_alerts)},
+            "freight_rail_bridge_alerts": get_nola_freight_rail_alerts()
         })
 
     for code, cfg in AIRPORTS.items():
