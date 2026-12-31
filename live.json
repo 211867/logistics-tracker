@@ -1,51 +1,49 @@
 {
-  "updated_at": "2026-12-31T05:00:32.386620+00:00",
+  "updated_at": "2026-12-31T05:30:25.044555+00:00",
   "macro": {
-    "diesel_price_usd": null,
+    "diesel_price_usd": 4.708,
     "arcturus_congestion_index": 30.0
   },
   "river_gauges": {
     "NORL1": {
       "gauge_id": "NORL1",
       "name": "Mississippi River at New Orleans",
-      "stage_ft": 3.85,
+      "stage_ft": 3.84,
       "flood_category": "no_flooding",
       "draft_status": "Optimal Deep-Draft Channel",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2026-12-31T03:00:00Z"
+      "observed_at": "2026-12-31T04:00:00Z"
     },
     "BTRL1": {
       "gauge_id": "BTRL1",
       "name": "Mississippi River at Baton Rouge",
-      "stage_ft": 14.22,
+      "stage_ft": 14.09,
       "flood_category": "no_flooding",
       "draft_status": "Optimal Deep-Draft Channel",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2026-12-31T03:00:00Z"
+      "observed_at": "2026-12-31T04:00:00Z"
     }
   },
   "sw_pass_tide": {
     "station_id": "8760922",
-    "name": "Pilots Station East, SW Pass",
-    "water_level_ft_mllw": 1.18,
-    "observed_at_gmt": "2026-12-31 04:54"
+    "water_level_ft_mllw": null
   },
   "usgs_river_discharge": {
     "07374000": {
       "site_id": "07374000",
       "name": "Mississippi River at Baton Rouge, LA",
-      "discharge_cfs": 383000,
-      "gage_height_ft": 14.45,
+      "discharge_cfs": 382000,
+      "gage_height_ft": 14.42,
       "tow_impact": "Normal Barge Tow Flow",
-      "observed_at": "2026-12-30T21:15:00.000-06:00"
+      "observed_at": "2026-12-30T22:15:00.000-06:00"
     },
     "07374525": {
       "site_id": "07374525",
       "name": "Mississippi River at Belle Chasse, LA",
-      "discharge_cfs": 373000,
-      "gage_height_ft": 8.67,
+      "discharge_cfs": 372000,
+      "gage_height_ft": 8.66,
       "tow_impact": "Normal Barge Tow Flow",
-      "observed_at": "2026-12-30T20:30:00.000-06:00"
+      "observed_at": "2026-12-30T22:30:00.000-06:00"
     }
   },
   "marine_river_alerts": [],
@@ -53,7 +51,7 @@
     "us_retail_diesel_usd_gal": {
       "series_id": "GASDESW",
       "label": "U.S. No. 2 Retail Diesel ($/gal)",
-      "value": null
+      "value": 4.708
     },
     "gulf_coast_ulsd_usd_gal": {
       "series_id": "DDFUELUSGULF",
@@ -103,7 +101,7 @@
   },
   "hubs": [
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
@@ -112,62 +110,58 @@
       "primary_metric": 0,
       "secondary_metric": 38,
       "weather_summary": "Telemetry Nominal",
-      "diesel_price_usd": null,
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 3.85,
+          "stage_ft": 3.84,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-31T03:00:00Z"
+          "observed_at": "2026-12-31T04:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.18,
-          "observed_at_gmt": "2026-12-31 04:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
       "region": "Lower Mississippi",
       "status": "Optimal Deep-Draft Channel",
       "primary_metric": 0,
-      "secondary_metric": 142,
+      "secondary_metric": 141,
       "weather_summary": "Telemetry Nominal",
-      "diesel_price_usd": null,
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "BTRL1",
           "name": "Mississippi River at Baton Rouge",
-          "stage_ft": 14.22,
+          "stage_ft": 14.09,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-31T03:00:00Z"
+          "observed_at": "2026-12-31T04:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.18,
-          "observed_at_gmt": "2026-12-31 04:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
@@ -176,30 +170,28 @@
       "primary_metric": 0,
       "secondary_metric": 38,
       "weather_summary": "Telemetry Nominal",
-      "diesel_price_usd": null,
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 3.85,
+          "stage_ft": 3.84,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-31T03:00:00Z"
+          "observed_at": "2026-12-31T04:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.18,
-          "observed_at_gmt": "2026-12-31 04:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
@@ -208,30 +200,28 @@
       "primary_metric": 0,
       "secondary_metric": 38,
       "weather_summary": "Telemetry Nominal",
-      "diesel_price_usd": null,
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 3.85,
+          "stage_ft": 3.84,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2026-12-31T03:00:00Z"
+          "observed_at": "2026-12-31T04:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.18,
-          "observed_at_gmt": "2026-12-31 04:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
@@ -240,7 +230,7 @@
       "primary_metric": 0,
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
-      "diesel_price_usd": null,
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
@@ -248,7 +238,7 @@
       }
     },
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "BTR",
       "hub_name": "Baton Rouge Metropolitan Airport",
       "hub_type": "airport",
@@ -257,7 +247,7 @@
       "primary_metric": 0,
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
-      "diesel_price_usd": null,
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
@@ -265,7 +255,7 @@
       }
     },
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -274,7 +264,7 @@
       "primary_metric": 0,
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
-      "diesel_price_usd": null,
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
@@ -282,7 +272,7 @@
       }
     },
     {
-      "recorded_at": "2026-12-31T05:00:32.386620+00:00",
+      "recorded_at": "2026-12-31T05:30:25.044555+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Corridor Intelligence",
       "hub_type": "corridor_index",
@@ -290,8 +280,8 @@
       "status": "Optimal Deep-Draft Channel",
       "primary_metric": 30,
       "secondary_metric": 0,
-      "weather_summary": "Carrollton Stage: 3.85 ft | Baton Rouge Stage: 14.22 ft",
-      "diesel_price_usd": null,
+      "weather_summary": "Carrollton Stage: 3.84 ft | Baton Rouge Stage: 14.09 ft",
+      "diesel_price_usd": 4.708,
       "freight_index": 30.0,
       "raw_payload": {
         "arcturus_congestion_index": 30.0,
@@ -299,44 +289,42 @@
           "NORL1": {
             "gauge_id": "NORL1",
             "name": "Mississippi River at New Orleans",
-            "stage_ft": 3.85,
+            "stage_ft": 3.84,
             "flood_category": "no_flooding",
             "draft_status": "Optimal Deep-Draft Channel",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2026-12-31T03:00:00Z"
+            "observed_at": "2026-12-31T04:00:00Z"
           },
           "BTRL1": {
             "gauge_id": "BTRL1",
             "name": "Mississippi River at Baton Rouge",
-            "stage_ft": 14.22,
+            "stage_ft": 14.09,
             "flood_category": "no_flooding",
             "draft_status": "Optimal Deep-Draft Channel",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2026-12-31T03:00:00Z"
+            "observed_at": "2026-12-31T04:00:00Z"
           }
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.18,
-          "observed_at_gmt": "2026-12-31 04:54"
+          "water_level_ft_mllw": null
         },
         "usgs_river_discharge": {
           "07374000": {
             "site_id": "07374000",
             "name": "Mississippi River at Baton Rouge, LA",
-            "discharge_cfs": 383000,
-            "gage_height_ft": 14.45,
+            "discharge_cfs": 382000,
+            "gage_height_ft": 14.42,
             "tow_impact": "Normal Barge Tow Flow",
-            "observed_at": "2026-12-30T21:15:00.000-06:00"
+            "observed_at": "2026-12-30T22:15:00.000-06:00"
           },
           "07374525": {
             "site_id": "07374525",
             "name": "Mississippi River at Belle Chasse, LA",
-            "discharge_cfs": 373000,
-            "gage_height_ft": 8.67,
+            "discharge_cfs": 372000,
+            "gage_height_ft": 8.66,
             "tow_impact": "Normal Barge Tow Flow",
-            "observed_at": "2026-12-30T20:30:00.000-06:00"
+            "observed_at": "2026-12-30T22:30:00.000-06:00"
           }
         },
         "marine_river_alerts": [],
@@ -344,7 +332,7 @@
           "us_retail_diesel_usd_gal": {
             "series_id": "GASDESW",
             "label": "U.S. No. 2 Retail Diesel ($/gal)",
-            "value": null
+            "value": 4.708
           },
           "gulf_coast_ulsd_usd_gal": {
             "series_id": "DDFUELUSGULF",
