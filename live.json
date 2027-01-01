@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:00:26.371170+00:00",
+  "updated_at": "2027-01-01T15:30:32.373325+00:00",
   "macro": {
     "diesel_price_usd": 4.708,
     "arcturus_congestion_index": 45.0
@@ -8,27 +8,25 @@
     "NORL1": {
       "gauge_id": "NORL1",
       "name": "Mississippi River at New Orleans",
-      "stage_ft": 3.23,
+      "stage_ft": 3.17,
       "flood_category": "no_flooding",
       "draft_status": "Low-Water Draft Restriction Risk",
       "max_safe_draft_ft": 46.7,
-      "observed_at": "2027-01-01T13:00:00Z"
+      "observed_at": "2027-01-01T14:00:00Z"
     },
     "BTRL1": {
       "gauge_id": "BTRL1",
       "name": "Mississippi River at Baton Rouge",
-      "stage_ft": 13.65,
+      "stage_ft": 13.83,
       "flood_category": "no_flooding",
       "draft_status": "Optimal Deep-Draft Channel",
       "max_safe_draft_ft": 47.0,
-      "observed_at": "2027-01-01T13:00:00Z"
+      "observed_at": "2027-01-01T14:00:00Z"
     }
   },
   "sw_pass_tide": {
     "station_id": "8760922",
-    "name": "Pilots Station East, SW Pass",
-    "water_level_ft_mllw": 1.07,
-    "observed_at_gmt": "2027-01-01 14:54"
+    "water_level_ft_mllw": null
   },
   "usgs_river_discharge": {
     "07374000": {
@@ -103,7 +101,7 @@
   },
   "hubs": [
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
@@ -119,30 +117,28 @@
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 3.23,
+          "stage_ft": 3.17,
           "flood_category": "no_flooding",
           "draft_status": "Low-Water Draft Restriction Risk",
           "max_safe_draft_ft": 46.7,
-          "observed_at": "2027-01-01T13:00:00Z"
+          "observed_at": "2027-01-01T14:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.07,
-          "observed_at_gmt": "2027-01-01 14:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
       "region": "Lower Mississippi",
       "status": "Optimal Deep-Draft Channel",
       "primary_metric": 0,
-      "secondary_metric": 136,
+      "secondary_metric": 138,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
       "freight_index": 45.0,
@@ -151,23 +147,21 @@
         "river_gauge": {
           "gauge_id": "BTRL1",
           "name": "Mississippi River at Baton Rouge",
-          "stage_ft": 13.65,
+          "stage_ft": 13.83,
           "flood_category": "no_flooding",
           "draft_status": "Optimal Deep-Draft Channel",
           "max_safe_draft_ft": 47.0,
-          "observed_at": "2027-01-01T13:00:00Z"
+          "observed_at": "2027-01-01T14:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.07,
-          "observed_at_gmt": "2027-01-01 14:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
@@ -183,23 +177,21 @@
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 3.23,
+          "stage_ft": 3.17,
           "flood_category": "no_flooding",
           "draft_status": "Low-Water Draft Restriction Risk",
           "max_safe_draft_ft": 46.7,
-          "observed_at": "2027-01-01T13:00:00Z"
+          "observed_at": "2027-01-01T14:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.07,
-          "observed_at_gmt": "2027-01-01 14:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
@@ -215,23 +207,21 @@
         "river_gauge": {
           "gauge_id": "NORL1",
           "name": "Mississippi River at New Orleans",
-          "stage_ft": 3.23,
+          "stage_ft": 3.17,
           "flood_category": "no_flooding",
           "draft_status": "Low-Water Draft Restriction Risk",
           "max_safe_draft_ft": 46.7,
-          "observed_at": "2027-01-01T13:00:00Z"
+          "observed_at": "2027-01-01T14:00:00Z"
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.07,
-          "observed_at_gmt": "2027-01-01 14:54"
+          "water_level_ft_mllw": null
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
@@ -248,7 +238,7 @@
       }
     },
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "BTR",
       "hub_name": "Baton Rouge Metropolitan Airport",
       "hub_type": "airport",
@@ -265,7 +255,7 @@
       }
     },
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -282,7 +272,7 @@
       }
     },
     {
-      "recorded_at": "2027-01-01T15:00:26.371170+00:00",
+      "recorded_at": "2027-01-01T15:30:32.373325+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Corridor Intelligence",
       "hub_type": "corridor_index",
@@ -290,7 +280,7 @@
       "status": "Low-Water Draft Restriction Risk",
       "primary_metric": 45,
       "secondary_metric": 0,
-      "weather_summary": "Carrollton Stage: 3.23 ft | Baton Rouge Stage: 13.65 ft",
+      "weather_summary": "Carrollton Stage: 3.17 ft | Baton Rouge Stage: 13.83 ft",
       "diesel_price_usd": 4.708,
       "freight_index": 45.0,
       "raw_payload": {
@@ -299,27 +289,25 @@
           "NORL1": {
             "gauge_id": "NORL1",
             "name": "Mississippi River at New Orleans",
-            "stage_ft": 3.23,
+            "stage_ft": 3.17,
             "flood_category": "no_flooding",
             "draft_status": "Low-Water Draft Restriction Risk",
             "max_safe_draft_ft": 46.7,
-            "observed_at": "2027-01-01T13:00:00Z"
+            "observed_at": "2027-01-01T14:00:00Z"
           },
           "BTRL1": {
             "gauge_id": "BTRL1",
             "name": "Mississippi River at Baton Rouge",
-            "stage_ft": 13.65,
+            "stage_ft": 13.83,
             "flood_category": "no_flooding",
             "draft_status": "Optimal Deep-Draft Channel",
             "max_safe_draft_ft": 47.0,
-            "observed_at": "2027-01-01T13:00:00Z"
+            "observed_at": "2027-01-01T14:00:00Z"
           }
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "name": "Pilots Station East, SW Pass",
-          "water_level_ft_mllw": 1.07,
-          "observed_at_gmt": "2027-01-01 14:54"
+          "water_level_ft_mllw": null
         },
         "usgs_river_discharge": {
           "07374000": {
@@ -624,27 +612,27 @@
             "name": "Carrollton (New Orleans)",
             "five_day": [
               {
-                "date": "2026-12-31",
-                "predicted_stage_ft": 3.5,
-                "predicted_safe_draft_ft": 47.0
+                "date": "2027-01-01",
+                "predicted_stage_ft": 3.4,
+                "predicted_safe_draft_ft": 46.9
               },
               {
-                "date": "2027-01-01",
+                "date": "2027-01-02",
                 "predicted_stage_ft": 3.7,
                 "predicted_safe_draft_ft": 47.2
               },
               {
-                "date": "2027-01-02",
-                "predicted_stage_ft": 3.6,
-                "predicted_safe_draft_ft": 47.1
-              },
-              {
                 "date": "2027-01-03",
-                "predicted_stage_ft": 3.5,
-                "predicted_safe_draft_ft": 47.0
+                "predicted_stage_ft": 3.4,
+                "predicted_safe_draft_ft": 46.9
               },
               {
                 "date": "2027-01-04",
+                "predicted_stage_ft": 3.3,
+                "predicted_safe_draft_ft": 46.8
+              },
+              {
+                "date": "2027-01-05",
                 "predicted_stage_ft": 3.2,
                 "predicted_safe_draft_ft": 46.7
               }
@@ -654,27 +642,27 @@
             "name": "Baton Rouge",
             "five_day": [
               {
-                "date": "2026-12-31",
-                "predicted_stage_ft": 14.0,
-                "predicted_safe_draft_ft": 49.0
-              },
-              {
                 "date": "2027-01-01",
-                "predicted_stage_ft": 13.8,
-                "predicted_safe_draft_ft": 48.8
+                "predicted_stage_ft": 13.5,
+                "predicted_safe_draft_ft": 48.5
               },
               {
                 "date": "2027-01-02",
-                "predicted_stage_ft": 13.3,
-                "predicted_safe_draft_ft": 48.3
+                "predicted_stage_ft": 13.5,
+                "predicted_safe_draft_ft": 48.5
               },
               {
                 "date": "2027-01-03",
-                "predicted_stage_ft": 12.8,
-                "predicted_safe_draft_ft": 47.8
+                "predicted_stage_ft": 13.0,
+                "predicted_safe_draft_ft": 48.0
               },
               {
                 "date": "2027-01-04",
+                "predicted_stage_ft": 12.6,
+                "predicted_safe_draft_ft": 47.6
+              },
+              {
+                "date": "2027-01-05",
                 "predicted_stage_ft": 12.4,
                 "predicted_safe_draft_ft": 47.4
               }
