@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-02T13:30:25.110355+00:00",
+  "updated_at": "2027-01-02T14:00:46.553079+00:00",
   "macro": {
     "diesel_price_usd": 4.708,
-    "arcturus_congestion_index": 48.0
+    "arcturus_congestion_index": 45.0
   },
   "river_gauges": {
     "NORL1": {
@@ -26,9 +26,28 @@
   },
   "sw_pass_tide": {
     "station_id": "8760922",
-    "water_level_ft_mllw": null
+    "name": "Pilots Station East, SW Pass",
+    "water_level_ft_mllw": 0.91,
+    "observed_at_gmt": "2027-01-02 13:54"
   },
-  "usgs_river_discharge": {},
+  "usgs_river_discharge": {
+    "07374000": {
+      "site_id": "07374000",
+      "name": "Mississippi River at Baton Rouge, LA",
+      "discharge_cfs": 362000,
+      "gage_height_ft": 13.49,
+      "tow_impact": "Normal Barge Tow Flow",
+      "observed_at": "2027-01-02T06:15:00.000-06:00"
+    },
+    "07374525": {
+      "site_id": "07374525",
+      "name": "Mississippi River at Belle Chasse, LA",
+      "discharge_cfs": 380000,
+      "gage_height_ft": 7.83,
+      "tow_impact": "Normal Barge Tow Flow",
+      "observed_at": "2027-01-02T06:30:00.000-06:00"
+    }
+  },
   "marine_river_alerts": [],
   "commodities": {
     "us_retail_diesel_usd_gal": {
@@ -84,7 +103,7 @@
   },
   "hubs": [
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "PORT_NOLA",
       "hub_name": "Port of New Orleans",
       "hub_type": "seaport",
@@ -94,7 +113,7 @@
       "secondary_metric": 31,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
@@ -108,13 +127,15 @@
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "water_level_ft_mllw": null
+          "name": "Pilots Station East, SW Pass",
+          "water_level_ft_mllw": 0.91,
+          "observed_at_gmt": "2027-01-02 13:54"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "PORT_BTR",
       "hub_name": "Port of Greater Baton Rouge",
       "hub_type": "seaport",
@@ -124,7 +145,7 @@
       "secondary_metric": 132,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
@@ -138,13 +159,15 @@
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "water_level_ft_mllw": null
+          "name": "Pilots Station East, SW Pass",
+          "water_level_ft_mllw": 0.91,
+          "observed_at_gmt": "2027-01-02 13:54"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "PORT_SOUTH_LA",
       "hub_name": "Port of South Louisiana (Grain & Petrochemical Corridor)",
       "hub_type": "seaport",
@@ -154,7 +177,7 @@
       "secondary_metric": 31,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
@@ -168,13 +191,15 @@
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "water_level_ft_mllw": null
+          "name": "Pilots Station East, SW Pass",
+          "water_level_ft_mllw": 0.91,
+          "observed_at_gmt": "2027-01-02 13:54"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "PORT_MIA",
       "hub_name": "Port of Miami",
       "hub_type": "seaport",
@@ -184,7 +209,7 @@
       "secondary_metric": 31,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "vessels": [],
         "river_gauge": {
@@ -198,13 +223,15 @@
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "water_level_ft_mllw": null
+          "name": "Pilots Station East, SW Pass",
+          "water_level_ft_mllw": 0.91,
+          "observed_at_gmt": "2027-01-02 13:54"
         },
         "active_marine_alerts": 0
       }
     },
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "MSY",
       "hub_name": "Louis Armstrong New Orleans Intl",
       "hub_type": "airport",
@@ -214,14 +241,14 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KMSY"
       }
     },
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "BTR",
       "hub_name": "Baton Rouge Metropolitan Airport",
       "hub_type": "airport",
@@ -231,14 +258,14 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KBTR"
       }
     },
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "SDF",
       "hub_name": "Louisville Muhammad Ali Intl (UPS Worldport)",
       "hub_type": "airport",
@@ -248,26 +275,26 @@
       "secondary_metric": 0,
       "weather_summary": "Telemetry Nominal",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
         "faa_status": "Normal Operations",
         "icao": "KSDF"
       }
     },
     {
-      "recorded_at": "2027-01-02T13:30:25.110355+00:00",
+      "recorded_at": "2027-01-02T14:00:46.553079+00:00",
       "hub_code": "LA_CORRIDOR_ECON",
       "hub_name": "Lower Mississippi River & Louisiana Corridor Intelligence",
       "hub_type": "corridor_index",
       "region": "Lower Mississippi",
       "status": "Low-Water Draft Restriction Risk",
-      "primary_metric": 48,
+      "primary_metric": 45,
       "secondary_metric": 0,
       "weather_summary": "Carrollton Stage: 3.11 ft | Baton Rouge Stage: 13.25 ft",
       "diesel_price_usd": 4.708,
-      "freight_index": 48.0,
+      "freight_index": 45.0,
       "raw_payload": {
-        "arcturus_congestion_index": 48.0,
+        "arcturus_congestion_index": 45.0,
         "river_gauges": {
           "NORL1": {
             "gauge_id": "NORL1",
@@ -290,9 +317,28 @@
         },
         "sw_pass_tide": {
           "station_id": "8760922",
-          "water_level_ft_mllw": null
+          "name": "Pilots Station East, SW Pass",
+          "water_level_ft_mllw": 0.91,
+          "observed_at_gmt": "2027-01-02 13:54"
         },
-        "usgs_river_discharge": {},
+        "usgs_river_discharge": {
+          "07374000": {
+            "site_id": "07374000",
+            "name": "Mississippi River at Baton Rouge, LA",
+            "discharge_cfs": 362000,
+            "gage_height_ft": 13.49,
+            "tow_impact": "Normal Barge Tow Flow",
+            "observed_at": "2027-01-02T06:15:00.000-06:00"
+          },
+          "07374525": {
+            "site_id": "07374525",
+            "name": "Mississippi River at Belle Chasse, LA",
+            "discharge_cfs": 380000,
+            "gage_height_ft": 7.83,
+            "tow_impact": "Normal Barge Tow Flow",
+            "observed_at": "2027-01-02T06:30:00.000-06:00"
+          }
+        },
         "marine_river_alerts": [],
         "commodities": {
           "us_retail_diesel_usd_gal": {
