@@ -491,8 +491,7 @@ async def main():
         "primary_metric": int(round(congestion_index)), "secondary_metric": corridor_ships,
         "weather_summary": f"Carrollton Stage: {river_gauges['NORL1'].get('stage_ft')} ft | Baton Rouge Stage: {river_gauges['BTRL1'].get('stage_ft')} ft",
         "diesel_price_usd": diesel, "freight_index": congestion_index,
-        "raw_payload": {"arcturus_congestion_index": congestion_index, "river_gauges": river_gauges, "sw_pass_tide": sw_pass_tide, "usgs_river_discharge": usgs_discharge, "marine_river_alerts": marine_alerts, "commodities": commodities, "usda_grain_vessels": get_usda_mississippi_vessels(), "river_forecast_5d": get_noaa_river_forecast(), "usace_locks": get_usace_lock_status(), "freight_rail_bridge_alerts": get_nola_freight_rail_alerts()},
-        "port_highway_traffic": get_port_highway_traffic()
+        "raw_payload": {"arcturus_congestion_index": congestion_index, "river_gauges": river_gauges, "sw_pass_tide": sw_pass_tide, "usgs_river_discharge": usgs_discharge, "marine_river_alerts": marine_alerts, "commodities": commodities, "usda_grain_vessels": get_usda_mississippi_vessels(), "river_forecast_5d": get_noaa_river_forecast(), "usace_locks": get_usace_lock_status(), "freight_rail_bridge_alerts": get_nola_freight_rail_alerts(), "port_highway_traffic": get_port_highway_traffic()}
     })
 
     if SUPABASE_URL and SUPABASE_KEY:
