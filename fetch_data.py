@@ -420,6 +420,33 @@ def get_nola_freight_rail_alerts():
         print(f"511LA freight corridor alert warning: {e}")
     return alerts[:15]
 
+def get_port_highway_traffic():
+    """Live Louisiana DOTD / 511LA highway congestion, crashes & lane closures around ports & MSY/BTR."""
+    url = f"https:{DBL}www.511la.org{SLASH}api{SLASH}v2{SLASH}get{SLASH}event"
+    traffic_events = []
+    corridor_roads = ("I-10", "I-310", "I-510", "I-12", "US-90", "US-61", "LA-1", "LA-3127", "TCHOUPITOULAS", "AIRLINE", "CLEARVIEW", "BRIDGE", "CAUSEWAY")
+    try:
+        r = requests.get(url, timeout=12).json()
+        items = r if isinstance(r, list) else r.get("events", [])
+        for ev in items:
+            road = str(ev.get("RoadwayName") or "").upper()
+            desc = str(ev.get("Description") or ev.get("Headline") or "")
+            lat = ev.get("Latitude")
+            lon = ev.get("Longitude")
+            in_corridor = (lat is not None and lon is not None and 29.7 <= float(lat) <= 30.6 and -91.4 <= float(lon) <= -89.7)
+            if in_corridor and (any(r_key in road for r_key in corridor_roads) or "LANE" in desc.upper() or "ACCIDENT" in desc.upper() or "CONGESTION" in desc.upper()):
+                traffic_events.append({
+                    "roadway": ev.get("RoadwayName") or "Port Corridor",
+                    "severity": ev.get("Severity") or "Moderate",
+                    "event_type": ev.get("EventType") or "Traffic Incident",
+                    "headline": desc[:160],
+                    "lat": round(float(lat), 5),
+                    "lon": round(float(lon), 5),
+                })
+    except Exception as e:
+        print(f"511LA port highway traffic warning: {e}")
+    return traffic_events[:25]
+
 async def main():
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     commodities = {k: {"series_id": sid, "label": lbl, "value": get_fred_latest(sid)} for k, (sid, lbl) in COMMODITY_SERIES.items()}
